@@ -1,0 +1,99 @@
+{
+ "runs": {
+  "host": {
+   "frames": 400,
+   "frames_occupied": 135,
+   "entries_while_running": 4,
+   "entry_frames": [
+    177,
+    249,
+    283,
+    332
+   ],
+   "stops": 4,
+   "returns_to_run": 5,
+   "violations": [],
+   "occupied_onsets": [
+    177,
+    249,
+    283,
+    332
+   ],
+   "infer_ms_median": 44.01
+  },
+  "qnx": {
+   "frames": 1200,
+   "frames_occupied": 408,
+   "entries_while_running": 15,
+   "entry_frames": [
+    177,
+    246,
+    280,
+    329,
+    397,
+    573,
+    645,
+    679,
+    728,
+    796,
+    973,
+    1045,
+    1079,
+    1128,
+    1196
+   ],
+   "stops": 15,
+   "returns_to_run": 15,
+   "violations": [],
+   "occupied_onsets": [
+    177,
+    246,
+    280,
+    329,
+    397,
+    573,
+    645,
+    679,
+    728,
+    796,
+    973,
+    1045,
+    1079,
+    1128,
+    1196
+   ],
+   "infer_ms_median": 71.84
+  }
+ },
+ "agreement": {
+  "host vs qnx": {
+   "common_frames": 400,
+   "occupied_agree": 379,
+   "in_zone_agree": 379,
+   "people_count_agree": 312,
+   "occupied_differs_at": [
+    246,
+    247,
+    248,
+    275,
+    276,
+    277,
+    280,
+    281,
+    282,
+    314,
+    315,
+    316,
+    329,
+    330,
+    331,
+    358,
+    359,
+    360,
+    397,
+    398,
+    399
+   ]
+  }
+ }
+}

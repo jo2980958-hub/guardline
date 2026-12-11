@@ -1,0 +1,3 @@
+[0;93m2026-11-13 23:50:41.875893 [W:onnxruntime:zonewatch, cpuid_info.cc:95 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+zonewatch: vision channel claimed, deadline 200 ms
+schema-error lines from ORT at load: 629

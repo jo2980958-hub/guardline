@@ -1,0 +1,19 @@
+# 2026-11-14T19:38:10Z label=p20-burst19 trials=8 spinners=4 seconds=2 host_load=6.00 9.60 12.05
+trial 1 void: never reached RUN
+trial 2 void: never reached RUN
+trial 3 void: never reached RUN
+trial 4 void: never reached RUN
+# 2026-11-14T19:42:26Z label=p20-burst19 trials=8 spinners=4 seconds=2 host_load=9.98 10.49 11.83
+trial 1 void: never reached RUN
+trial 2 void: never reached RUN
+trial 3 void: never reached RUN
+trial 4 void: never reached RUN
+# 2026-11-15T14:55:04Z label=p20-burst19 trials=8 spinners=4 seconds=2 host_load=11.47 10.28 11.23
+trial 1 uid=1000 stop_after_last_ms=717 stop_after_first_ms=1479 start_spread_ms=761 spinners: 4 prio=19  relays=released relays released changed_ns 69195786590106 off_reason coil state STOPPED zone-occupied since 1.5 s first-out zone-occupied 
+trial 2 uid=1000 stop_after_last_ms=1860 stop_after_first_ms=3861 start_spread_ms=2001 spinners: 4 prio=19  relays=released relays released changed_ns 69203008181550 off_reason coil state STOPPED zone-occupied since 0.4 s first-out zone-occupied 
+trial 3 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=1436 spinners: 4 prio=19  relays=released relays released changed_ns 69211296735505 off_reason coil state STOPPED zone-occupied since 3.7 s first-out zone-occupied 
+trial 4 uid=1000 stop_after_last_ms=414 stop_after_first_ms=2301 start_spread_ms=1887 spinners: 4 prio=19  relays=released relays released changed_ns 69218082763712 off_reason coil state STOPPED zone-occupied since 1.8 s first-out zone-occupied 
+trial 5 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=150 spinners: 4 prio=19  relays=energised relays energised changed_ns 69221238460178 off_reason coil state RUN power-permitted since 3.0 s first-out none 
+trial 6 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=0 spinners: 4 prio=19  relays=energised relays energised changed_ns 69221238460178 off_reason coil state RUN power-permitted since 5.8 s first-out none 
+trial 7 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=18 spinners: 4 prio=19  relays=energised relays energised changed_ns 69221238460178 off_reason coil state RUN power-permitted since 8.6 s first-out none 
+trial 8 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=59 spinners: 4 prio=19  relays=energised relays energised changed_ns 69221238460178 off_reason coil state RUN power-permitted since 11.5 s first-out none 

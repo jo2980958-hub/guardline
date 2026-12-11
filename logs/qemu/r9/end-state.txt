@@ -1,0 +1,10 @@
+CPU:X86_64 Release:8.0.0  FreeMem:1423MB/2047MB BootTime:Nov 15 18:57:29 UTC 2026
+state     STOPPED power-up
+since     24.2 s
+first-out power-up
+active    zone-occupied
+ 19:11:41 up 1 day,  7:51,  1 user,  load average: 9.31, 7.67, 4.17
+CPU:X86_64 Release:8.0.0  FreeMem:1415MB/2047MB BootTime:Nov 15 19:12:51 UTC 2026
+ 2289680 sensorwatch_t    bin/sh                                                                           
+34574366 sensorwatch_t    proc/boot/sleep                                                                  
+ 19:15:05 up 1 day,  7:54,  1 user,  load average: 7.93, 7.70, 4.86

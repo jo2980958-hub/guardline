@@ -1,0 +1,54 @@
+<!--
+  guardline on a Raspberry Pi 5 (QNX 8.0.5 quick-start image), supervised by SLM.
+  Start:  slm -n /dev/slm-guardline /usr/share/guardline/slm-guardline-pi5.xml &
+  (slogger2 must be running; it is on the quick-start images.)
+
+  Every process runs in its own security type (target/secpol/guardline.secpol,
+  merged into the image policy) and SLM restarts it if it dies:
+   - estopd restarts STOPPED with "power-up" latched, so a restart never
+     restarts the machine; the relays were already released by the watchdog.
+   - zonewatch reconnects and claims the vision channel again; until it has
+     sent three clear frames and someone presses reset, the machine stays stopped.
+  rpi_gpio (/dev/gpio) is started by the image itself.
+  Syntax from the QNX 8.0 slm page; the QEMU config with the same syntax has run.
+  Not yet run on a Pi 5.
+-->
+<SLM:system>
+  <SLM:component name="guardline-estopd">
+    <SLM:command>/usr/bin/estopd</SLM:command>
+    <SLM:args>-v -m k1=17,k2=27,stopreq=22,wdog=23,estop_a=5,estop_b=6,door=13,reset=26,fb=19</SLM:args>
+    <SLM:type>estopd_t</SLM:type>
+    <SLM:priority>55f</SLM:priority>
+    <SLM:waitfor wait="pathname" polltime="100:10000">/dev/estop</SLM:waitfor>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="guardline-zonewatch">
+    <SLM:depend state="stateless">guardline-estopd</SLM:depend>
+    <SLM:command>/usr/bin/zonewatch</SLM:command>
+    <SLM:args>--camera 3 --zone /usr/share/guardline/zones/cell-pi5.json --model /usr/share/guardline/models/yolox_tiny.onnx --threads 3</SLM:args>
+    <SLM:type>zonewatch_t</SLM:type>
+    <SLM:user>1050:1050</SLM:user>
+    <SLM:groups>1050</SLM:groups>
+    <SLM:priority>20r</SLM:priority>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="guardline-panel">
+    <SLM:depend state="stateless">guardline-estopd</SLM:depend>
+    <SLM:command>/usr/bin/guardpanel</SLM:command>
+    <SLM:args>--station "Zone 1"</SLM:args>
+    <SLM:envvar>GL_FONT_DIR=/usr/share/guardline/fonts</SLM:envvar>
+    <SLM:type>guardpanel_t</SLM:type>
+    <SLM:user>1050:1050</SLM:user>
+    <SLM:groups>1050</SLM:groups>
+    <SLM:priority>10r</SLM:priority>
+    <SLM:repair backoff="2">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:module name="guardline">
+    <SLM:member>guardline-estopd</SLM:member>
+    <SLM:member>guardline-zonewatch</SLM:member>
+    <SLM:member>guardline-panel</SLM:member>
+  </SLM:module>
+</SLM:system>

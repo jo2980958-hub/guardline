@@ -1,0 +1,24 @@
+# Where each file goes on the target. dest=src, src relative to the repo root
+# ("build:" = relative to the QNX build directory). Used by tools/deploy.sh and
+# checked by tests/test_target_files.py.
+/usr/bin/estopd=build:estopd
+/usr/bin/gpiosim=build:gpiosim
+/usr/bin/sensorwatch=build:sensorwatch
+/usr/bin/estopctl=build:estopctl
+/usr/bin/zonewatch=build:zonewatch
+/usr/bin/guardpanel=build:guardpanel
+/usr/share/guardline/models/yolox_tiny.onnx=models/yolox_tiny.onnx
+/usr/share/guardline/zones/courtyard-zone.json=data/courtyard-zone.json
+/usr/share/guardline/zones/cell-pi5.json=target/zones/cell-pi5.json
+/usr/share/guardline/fonts/IBMPlexSansCondensed-SemiBold.ttf=panel/fonts/IBMPlexSansCondensed-SemiBold.ttf
+/usr/share/guardline/fonts/IBMPlexSansCondensed-Regular.ttf=panel/fonts/IBMPlexSansCondensed-Regular.ttf
+/usr/share/guardline/fonts/IBMPlexMono-Medium.ttf=panel/fonts/IBMPlexMono-Medium.ttf
+/usr/share/guardline/sensor-qemu.conf=target/sensor-qemu.conf
+/usr/share/guardline/slm-guardline-pi5.xml=target/slm-guardline-pi5.xml
+/usr/share/guardline/slm-guardline-qemu.xml=target/slm-guardline-qemu.xml
+/data/share/sensor/guardline.mov=build:guardline.mov
+/usr/share/guardline/start-qemu.sh=target/start-qemu.sh
+/usr/share/guardline/start-pi5.sh=target/start-pi5.sh
+/usr/share/guardline/slm-guardline-qemu-secpol.xml=target/slm-guardline-qemu-secpol.xml
+/usr/share/guardline/secpol-start.sh=tools/qemu/target/secpol-start.sh
+/usr/share/guardline/lockdown.sh=tools/qemu/target/lockdown.sh

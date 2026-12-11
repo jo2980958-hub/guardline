@@ -1,0 +1,10 @@
+ <SLM:command>/tmp/estopd-shipped</SLM:command>  <SLM:user>1051:1050</SLM:user> 
+22511651 gpiosim_t usr/bin/gpiosim;22511654 estopd_run_t tmp/estopd-shipped;22528039 zonewatch_t usr/bin/zonewatch;22528040 guardpanel_t usr/bin/guardpanel;
+ <SLM:command>/tmp/estopd-noresetab</SLM:command>  <SLM:user>1051:1050</SLM:user> 
+26398755 gpiosim_t usr/bin/gpiosim;26398758 estopd_run_t tmp/estopd-noresetab;26415143 zonewatch_t usr/bin/zonewatch;26415144 guardpanel_t usr/bin/guardpanel;
+ <SLM:command>/tmp/estopd-shipped</SLM:command>  <SLM:user>1051:1050</SLM:user> 
+30523427 gpiosim_t usr/bin/gpiosim;30523430 estopd_run_t tmp/estopd-shipped;30539815 zonewatch_t usr/bin/zonewatch;30539816 guardpanel_t usr/bin/guardpanel;
+ <SLM:command>/tmp/estopd-nolatch</SLM:command>  <SLM:user>1051:1050</SLM:user> 
+33755171 gpiosim_t usr/bin/gpiosim;33755174 estopd_run_t tmp/estopd-nolatch;33771559 zonewatch_t usr/bin/zonewatch;33771560 guardpanel_t usr/bin/guardpanel;
+ <SLM:command>/usr/bin/estopd</SLM:command>  <SLM:user>1051:1050</SLM:user> 
+36904995 gpiosim_t usr/bin/gpiosim;36904998 estopd_run_t usr/bin/estopd;36921383 zonewatch_t usr/bin/zonewatch;36921384 guardpanel_t usr/bin/guardpanel;

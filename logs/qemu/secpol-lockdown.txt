@@ -1,0 +1,80 @@
+-r-xr-xr-x  1 root root 182752 2026-11-14 18:48 /usr/bin/estopd
+-r-xr-xr-x  1 root root  60344 2026-11-14 18:48 /usr/bin/gpiosim
+-r-xr-xr-x  1 root root 353472 2026-11-13 23:36 /usr/bin/guardpanel
+-r-xr-xr-x  1 root root 821032 2026-11-13 23:36 /usr/bin/zonewatch
+/usr/share/guardline:
+total 54
+drwxr-xr-x  2 root root 4096 2026-11-13 23:36 fonts
+-r--r--r--  1 root root 2177 2026-11-15 15:05 lockdown.sh
+drwxr-xr-x  2 root root 4096 2026-11-13 23:36 models
+-r--r--r--  1 root root 1728 2026-11-15 15:00 secpol-qsti.bin
+-r-xr-xr-x  1 root root  811 2026-11-15 14:59 secpol-start.sh
+-r--r--r--  1 root root  803 2026-11-13 23:36 sensor-qemu.conf
+-r--r--r--  1 root root 2365 2026-11-13 23:36 slm-guardline-pi5.xml
+-r--r--r--  1 root root 2500 2026-11-15 15:00 slm-guardline-qemu-secpol.xml
+-r--r--r--  1 root root 3469 2026-11-15 14:59 slm-guardline-qemu.xml
+-r-xr-xr-x  1 root root  601 2026-11-13 23:36 start-pi5.sh
+-r-xr-xr-x  1 root root 1086 2026-11-13 23:55 start-qemu.sh
+drwxr-xr-x  2 root root 4096 2026-11-13 23:36 zones
+
+/usr/share/guardline/fonts:
+total 1128
+-r--r--r--  1 root root 174008 2026-11-13 23:36 IBMPlexMono-Medium.ttf
+-r--r--r--  1 root root 200448 2026-11-13 23:36 IBMPlexSansCondensed-Regular.ttf
+-r--r--r--  1 root root 202624 2026-11-13 23:36 IBMPlexSansCondensed-SemiBold.ttf
+
+/usr/share/guardline/models:
+total 39492
+-r--r--r--  1 root root 20219662 2026-11-13 23:36 yolox_tiny.onnx
+
+/usr/share/guardline/zones:
+total 0
+-r--r--r--  1 root root 91 2026-11-13 23:36 cell-pi5.json
+-r--r--r--  1 root root 91 2026-11-13 23:36 courtyard-zone.json
+== sudo/abuild groups + grants ==
+sudo::27:
+abuild::2001:
+/etc/sudoers.d/00-sudo:7:#guardline-lockdown-disabled %sudo ALL=(ALL:ALL) ALL
+/etc/sudoers.d/01-abuild:2:#guardline-lockdown-disabled %abuild ALL=(ALL:ALL) NOPASSWD: ALL
+# 2026-11-15T15:05:38Z after lockdown.sh, ssh as qnxuser (new login)
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser),36(screen),521(sensor)
+$ sudo -n id
+sudo: a password is required
+rc=1
+$ echo qnxuser | sudo -S id
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+Sorry, user qnxuser is not allowed to execute '/usr/bin/id' as root on qnxqemu.
+rc=1
+$ echo x > /usr/bin/estopd
+$ write secpol-qsti.bin
+$ write zone
+bash: line 1: /usr/bin/estopd: Permission denied
+bash: line 1: /usr/share/guardline/secpol-qsti.bin: Permission denied
+bash: line 1: /usr/share/guardline/zones/courtyard-zone.json: Permission denied
+# root by password over ssh is still refused (PermitRootLogin no, key only via drop-in)
+# 15:06:45 qemu terminated by SIGTERM from host pid 432640 (not this session); rebooting
+== 15:13:52 before root password lock: su probe
+Password:
+uid=0(root) gid=0(root) groups=0(root)
+su exit status 0
+== sudo/abuild groups + grants ==
+sudo::27:
+abuild::2001:
+/etc/sudoers.d/00-sudo:7:#guardline-lockdown-disabled %sudo ALL=(ALL:ALL) ALL
+/etc/sudoers.d/01-abuild:2:#guardline-lockdown-disabled %abuild ALL=(ALL:ALL) NOPASSWD: ALL
+== root shadow entry: root:*
+== after: su probe as qnxuser
+Password:
+su: Authentication error
+su exit status 1
+== root by key still works:
+uid=0(root) gid=0(root) groups=0(root)

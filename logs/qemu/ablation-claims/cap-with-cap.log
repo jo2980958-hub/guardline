@@ -1,0 +1,9 @@
+# 2026-12-11T16:20:00Z with-cap:  1 procnto-smp-instr -mr -d 022 -u 066 -F 2000 -P 20 
+trial 1 uid=1000 spinners:  4 prio=10 4 refused | state RUN power-permitted first-out none relays energised off_reason coil 
+trial 2 uid=1000 spinners:  4 prio=10 4 refused | state STOPPED zone-occupied first-out zone-occupied relays released off_reason coil 
+trial 3 uid=1000 spinners:  4 prio=10 4 refused | state STOPPED zone-occupied first-out zone-occupied relays released off_reason coil 
+trial 4 uid=1000 spinners:  4 prio=10 4 refused | state RUN power-permitted first-out none relays energised off_reason coil 
+trial 5 uid=1000 spinners:  4 prio=10 4 refused | state RUN power-permitted first-out none relays energised off_reason coil 
+trial 6 uid=1000 spinners:  4 prio=10 4 refused | state RUN power-permitted first-out none relays energised off_reason coil 
+trial 7 uid=1000 spinners:  4 prio=10 4 refused | state STOPPED zone-occupied first-out zone-occupied relays released off_reason coil 
+trial 8 uid=1000 spinners:  4 prio=10 4 refused | state RUN power-permitted first-out none relays energised off_reason coil 

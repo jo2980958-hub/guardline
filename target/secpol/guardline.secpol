@@ -1,0 +1,104 @@
+# guardline security policy rules for QNX 8.0.
+#
+# This is not a whole policy. QNX has no default policy, and a system runs
+# one compiled policy for everything, so these rules are MERGED into the
+# image's own policy (see target/secpol/README.md). The service types named
+# below (slm_t, rpi_gpio_t, devb_t, sensor_t, screen_t, slogger2_t) must be
+# the names that policy already uses; image-types.secpol declares stand-ins
+# so this file can be compiled on its own to check the syntax.
+#
+# Least privilege per process:
+#   estopd     runs as uid 1051, not root; attaches /dev/estop, talks to the
+#              GPIO server, creates the two guardline abilities, then drops to
+#              estopd_run_t, which keeps only the right to set thread priorities.
+#   zonewatch  may hold the vision channel (guardline/vision) and reach the
+#              camera, files and log; it cannot reset the machine.
+#   guardpanel may reset and acknowledge (guardline/reset) and draw on the
+#              display; it cannot send permits, so a panel bug cannot keep a
+#              machine running.
+# Anyone allowed to open /dev/estop for writing may STOP; stopping is never
+# gated on an ability.
+#
+# Syntax per the QNX 8.0 "Security policy language" page and the
+# abilities reference. Compiled with secpolcompile (SDP 8.0) into the IFS and pushed by the IFS
+# start-up script before any service starts (tools/qemu/make_ifs_P20.sh).
+
+# ---- types --------------------------------------------------------------
+type estopd_t;
+type estopd_run_t;
+type gpiosim_t;
+
+# the clients of /dev/estop
+attribute guardline_client;
+type zonewatch_t, guardline_client;
+type guardpanel_t, guardline_client;
+type sensorwatch_t;
+
+ability guardline/vision;
+ability guardline/reset;
+
+# ---- launching: SLM starts each process in its type ----------------------
+allow slm_t self:ability {
+    settypeid:estopd_t,gpiosim_t,zonewatch_t,guardpanel_t,sensorwatch_t
+};
+
+# ---- estopd -------------------------------------------------------------
+# estopd runs as uid 1051 gid 1050 (SLM <SLM:user>), so every ability it
+# needs is granted for the non-root domain too
+allow estopd_t self:ability {
+    nonroot                   # uid 1051: the abilities below hold without root
+    pathspace                 # resmgr_attach("/dev/estop")
+    public_channel            # dispatch_create_channel() makes a public channel
+    able_create               # procmgr_ability_create("guardline/vision" | "guardline/reset")
+    interrupt                 # only for -I (IST mode); remove if unused
+    priority:1-70             # SCHED_FIFO: dispatch 55, pulses 65, inputs 66, sentinel 70
+    settypeid:estopd_run_t    # secpol_transition_type(NULL, NULL, 0) below
+};
+# after start-up estopd calls secpol_transition_type(NULL, NULL, 0)
+derive_type estopd_t run estopd_run_t;
+allow estopd_run_t self:ability {
+    nonroot
+    priority:1-70
+};
+allow_attach estopd_t /dev/estop;
+# owner and group 1050 (the guardline user), rw for both, nothing
+# for others; applied because estopd attaches with secpol_resmgr_attach()
+mount_point 1050:1050 rw-rw---- { /dev/estop } ;
+# the GPIO server: rpi_gpio on a Pi, gpiosim on QEMU
+allow { estopd_t estopd_run_t } { rpi_gpio_t gpiosim_t } : channel connect;
+allow { estopd_t estopd_run_t } slogger2_t : channel connect;
+
+# ---- gpiosim (QEMU only) ------------------------------------------------
+allow gpiosim_t self:ability {
+    pathspace
+    public_channel
+    priority:1-72             # it models the relay hardware, so it runs above everything
+};
+allow_attach gpiosim_t /dev/gpio/...;
+
+# ---- clients ------------------------------------------------------------
+allow guardline_client { estopd_t estopd_run_t } : channel connect;
+allow guardline_client { devb_t slogger2_t } : channel connect;  # files, log
+
+allow zonewatch_t self:ability {
+    nonroot                   # runs as uid 1050 (SLM <SLM:user>)
+    guardline/vision
+    priority:1-30             # zonewatch 20r; its libcamapi client threads ask for more
+                              # than the -P 20 cap and camera_start_viewfinder fails without it
+};
+allow zonewatch_t sensor_t : channel connect;      # camera via libcamapi
+
+allow guardpanel_t self:ability {
+    nonroot
+    guardline/reset
+};
+allow guardpanel_t screen_t : channel connect;     # display (SDL on Screen)
+
+# ---- sensorwatch: raises recreated camera threads (sensorwatch/sensorwatch.c) ----
+# root, its own type, compiled and resident: reads the sensor service's threads through
+# /proc (xprocess_query, xprocess_debug for the thread names), raises the playback threads
+# with SchedSet (schedule, priority up to 25) and locks itself in memory (mem_lock).
+# No spawn, fork or exec.
+allow sensorwatch_t self:ability {
+    schedule priority:1-25 xprocess_query xprocess_debug mem_lock
+};

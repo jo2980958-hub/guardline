@@ -1,0 +1,23 @@
+== Fri Dec 11 09:43:39 AM UTC 2026 restart-window squat as ROOT of the image (type qsti_t, uid 0): same test
+killed estopd
+uid=0(root) gid=0(root) groups=0(root)
+ 1273892 qsti_t           bin/bash                                                                         
+squat: try 1: Permission denied
+squat: uid 0, 3971 attempts on /dev/estop in 8.0 s, 0 succeeded
+squat exit 0
+ 1347615 estopd_run_t     usr/bin/estopd                                                                   
+state     STOPPED power-up
+
+== qnxuser on the other guardline paths (live services), 2 s each
+squat: try 1: Permission denied
+squat: uid 1000, 995 attempts on /dev/gpio/msg in 2.0 s, 0 succeeded
+squat: try 1: Permission denied
+squat: uid 1000, 992 attempts on /dev/slm-guardline in 2.0 s, 0 succeeded
+squat: try 1: Permission denied
+squat: uid 1000, 994 attempts on /dev/estop2 in 2.0 s, 0 succeeded
+
+== qnxuser opens
+cat: /dev/estop: Operation not permitted
+bash: line 1: /dev/estop: Operation not permitted
+cat: /dev/gpio/msg: Operation not permitted
+ls: /dev/estop: Operation not permitted

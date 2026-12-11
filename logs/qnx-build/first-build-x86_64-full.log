@@ -1,0 +1,112 @@
+[  2%] Building C object CMakeFiles/glcore.dir/core/gl_core.c.o
+[  5%] Building CXX object CMakeFiles/glvision.dir/vision/vision.cpp.o
+[  7%] Building C object CMakeFiles/glcore.dir/core/gl_config.c.o
+[ 10%] Building C object CMakeFiles/glcore.dir/core/gl_requests.c.o
+[ 12%] Building C object CMakeFiles/glcore.dir/core/gl_text.c.o
+[ 15%] Linking C static library libglcore.a
+[ 15%] Built target glcore
+[ 17%] Building C object CMakeFiles/test_core.dir/tests/test_core.c.o
+[ 20%] Linking C executable test_core
+[ 20%] Built target test_core
+[ 23%] Building C object CMakeFiles/test_core_inputs.dir/tests/test_core_inputs.c.o
+[ 25%] Linking C executable test_core_inputs
+[ 25%] Built target test_core_inputs
+[ 28%] Building C object CMakeFiles/gldriver.dir/driver/gl_driver.c.o
+[ 30%] Building C object CMakeFiles/gldriver.dir/driver/gl_pins.c.o
+[ 33%] Linking C static library libgldriver.a
+[ 33%] Built target gldriver
+[ 35%] Building C object CMakeFiles/glclient.dir/client/gl_client_qnx.c.o
+[ 38%] Building C object CMakeFiles/glclient.dir/client/gl_client_common.c.o
+[ 41%] Building C object CMakeFiles/glclient.dir/client/gl_channel.c.o
+[ 43%] Linking C static library libglclient.a
+[ 43%] Built target glclient
+[ 46%] Building C object CMakeFiles/estopd.dir/driver/qnx/estopd.c.o
+[ 48%] Linking CXX static library libglvision.a
+[ 48%] Built target glvision
+[ 51%] Building C object CMakeFiles/estopd.dir/driver/qnx/estopd_io.c.o
+[ 53%] Building C object CMakeFiles/gpiosim.dir/gpiosim/gpiosim.c.o
+[ 56%] Building C object CMakeFiles/estopd.dir/driver/qnx/estopd_setup.c.o
+[ 58%] Building C object CMakeFiles/estopd.dir/driver/qnx/hw_rpigpio.c.o
+[ 61%] Linking C executable gpiosim
+[ 61%] Built target gpiosim
+[ 64%] Building C object CMakeFiles/estopd.dir/driver/qnx/inputs.c.o
+[ 66%] Building C object CMakeFiles/estopctl.dir/tools/estopctl.c.o
+[ 69%] Linking C executable estopctl
+[ 71%] Linking C executable estopd
+[ 71%] Built target estopctl
+[ 71%] Built target estopd
+[ 74%] Building CXX object CMakeFiles/test_vision.dir/tests/test_vision.cpp.o
+[ 76%] Building CXX object CMakeFiles/zonewatch.dir/vision/zonewatch.cpp.o
+[ 79%] Building CXX object CMakeFiles/zonewatch.dir/vision/source_ffmpeg.cpp.o
+[ 82%] Building CXX object CMakeFiles/test_vision.dir/vision/source_ffmpeg.cpp.o
+[ 84%] Building CXX object CMakeFiles/zonewatch.dir/vision/detector_ort.cpp.o
+[ 87%] Linking CXX executable test_vision
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: warning: ~/qnx800/target/qnx/x86_64/lib/crtn.o: missing .note.GNU-stack section implies executable stack
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+[ 87%] Built target test_vision
+[ 89%] Building C object CMakeFiles/guardpanel.dir/panel/guardpanel.c.o
+[ 92%] Building C object CMakeFiles/guardpanel.dir/panel/panel_gfx.c.o
+[ 94%] Building CXX object CMakeFiles/zonewatch.dir/vision/qnx/source_camapi.cpp.o
+guardline/vision/qnx/source_camapi.cpp:19:10: fatal error: 'camera/camera_api.h' file not found
+   19 | #include <camera/camera_api.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[2]: *** [CMakeFiles/zonewatch.dir/build.make:121: CMakeFiles/zonewatch.dir/vision/qnx/source_camapi.cpp.o] Error 1
+gmake[2]: Target 'CMakeFiles/zonewatch.dir/build' not remade because of errors.
+gmake[1]: *** [CMakeFiles/Makefile2:446: CMakeFiles/zonewatch.dir/all] Error 2
+[ 97%] Linking C executable guardpanel
+[ 97%] Built target guardpanel
+gmake[1]: Target 'all' not remade because of errors.
+gmake: *** [Makefile:146: all] Error 2
+gmake: Target 'default_target' not remade because of errors.
+[  5%] Building C object CMakeFiles/glcore.dir/core/gl_core.c.o
+[  5%] Building CXX object CMakeFiles/glvision.dir/vision/vision.cpp.o
+[  7%] Building C object CMakeFiles/glcore.dir/core/gl_config.c.o
+[ 10%] Building C object CMakeFiles/glcore.dir/core/gl_requests.c.o
+[ 12%] Building C object CMakeFiles/glcore.dir/core/gl_text.c.o
+[ 15%] Linking C static library libglcore.a
+[ 15%] Built target glcore
+[ 17%] Building C object CMakeFiles/test_core.dir/tests/test_core.c.o
+[ 20%] Linking C executable test_core
+[ 20%] Built target test_core
+[ 23%] Building C object CMakeFiles/test_core_inputs.dir/tests/test_core_inputs.c.o
+[ 25%] Linking C executable test_core_inputs
+[ 25%] Built target test_core_inputs
+[ 28%] Building C object CMakeFiles/gldriver.dir/driver/gl_driver.c.o
+[ 30%] Building C object CMakeFiles/gldriver.dir/driver/gl_pins.c.o
+[ 33%] Linking C static library libgldriver.a
+[ 33%] Built target gldriver
+[ 35%] Building C object CMakeFiles/glclient.dir/client/gl_client_qnx.c.o
+[ 38%] Building C object CMakeFiles/glclient.dir/client/gl_client_common.c.o
+[ 41%] Building C object CMakeFiles/glclient.dir/client/gl_channel.c.o
+[ 43%] Linking C static library libglclient.a
+[ 43%] Built target glclient
+[ 46%] Building C object CMakeFiles/estopd.dir/driver/qnx/estopd.c.o
+[ 48%] Building C object CMakeFiles/estopd.dir/driver/qnx/estopd_io.c.o
+[ 51%] Building C object CMakeFiles/estopd.dir/driver/qnx/estopd_setup.c.o
+[ 53%] Building C object CMakeFiles/estopd.dir/driver/qnx/hw_rpigpio.c.o
+[ 56%] Building C object CMakeFiles/estopd.dir/driver/qnx/inputs.c.o
+[ 58%] Linking C executable estopd
+[ 58%] Built target estopd
+[ 61%] Linking CXX static library libglvision.a
+[ 64%] Building C object CMakeFiles/gpiosim.dir/gpiosim/gpiosim.c.o
+[ 64%] Built target glvision
+[ 66%] Building C object CMakeFiles/estopctl.dir/tools/estopctl.c.o
+[ 69%] Linking C executable estopctl
+[ 69%] Built target estopctl
+[ 71%] Linking C executable gpiosim
+[ 74%] Building CXX object CMakeFiles/test_vision.dir/tests/test_vision.cpp.o
+[ 74%] Built target gpiosim
+[ 76%] Building CXX object CMakeFiles/zonewatch.dir/vision/zonewatch.cpp.o
+[ 79%] Building CXX object CMakeFiles/zonewatch.dir/vision/source_ffmpeg.cpp.o
+[ 82%] Building CXX object CMakeFiles/test_vision.dir/vision/source_ffmpeg.cpp.o
+[ 84%] Building CXX object CMakeFiles/zonewatch.dir/vision/detector_ort.cpp.o
+[ 87%] Linking CXX executable test_vision
+[ 87%] Built target test_vision
+[ 89%] Building CXX object CMakeFiles/zonewatch.dir/vision/qnx/source_camapi.cpp.o
+[ 92%] Building C object CMakeFiles/guardpanel.dir/panel/guardpanel.c.o
+[ 94%] Linking CXX executable zonewatch
+[ 97%] Building C object CMakeFiles/guardpanel.dir/panel/panel_gfx.c.o
+[ 97%] Built target zonewatch
+[100%] Linking C executable guardpanel
+[100%] Built target guardpanel

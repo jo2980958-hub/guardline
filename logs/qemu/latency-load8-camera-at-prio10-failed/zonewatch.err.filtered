@@ -1,0 +1,3 @@
+[0;93m2026-11-13 23:47:49.048032 [W:onnxruntime:zonewatch, cpuid_info.cc:95 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+zonewatch: camera unit 2: camera_open failed for unit 2
+schema-error lines from ORT at load: 629

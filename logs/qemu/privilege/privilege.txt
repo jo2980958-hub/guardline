@@ -1,0 +1,28 @@
+== estopd after start-up
+estopd: privileges: no policy: now non-root; every ability except priority denied and locked
+estopd: /dev/estop ready, gpio /dev/gpio/msg, heartbeat 200 ms, tick 10 ms
+     pid    ppid  utime 
+ 1191973 1163300  0.001 
+crw-rw----  1 1050 1050 0,   1 2026-11-13 23:35 /dev/estop
+== reset (guardline/reset) from uid 1050
+-- uid 1050, no ability: exit 1: estopctl: reset: this process is not allowed to do that 
+-- uid 1050, guardline/reset granted: exit 1: estopctl: reset refused: still present: no-vision 
+== stop needs no ability, only write access to /dev/estop
+-- uid 1050, no ability: exit 1: estopctl: stop: nothing to do in this state 
+-- uid 2000 (not in group 1050): exit 1: estopctl: this process is not allowed to do that 
+== vision channel (guardline/vision) from uid 1050, camera group 521
+      1 zonewatch: cannot claim the vision channel yet; will keep trying
+-- uid 1050, no ability: estopd permits permits   ok 0, rejected 0
+      1 zonewatch: vision channel claimed, deadline 200 ms
+-- uid 1050, guardline/vision granted: estopd permits permits   ok 30, rejected 0
+== status
+state     STOPPED power-up
+since     7.2 s
+first-out power-up
+active    no-vision
+reset     blocked
+outputs   power off, stop-request on
+inputs    estop-a ok, estop-b ok, door closed, reset up, relays released
+vision    none
+permits   ok 30, rejected 0
+stops     0

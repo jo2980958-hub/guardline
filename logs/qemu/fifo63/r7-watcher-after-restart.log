@@ -1,0 +1,14 @@
+killing zonewatch 3317793
+vision    zonewatch pid 4796449, last permit 82 ms ago, 0 in zone
+ 1 25r SIGWAITINFO 2 20r RECEIVE 3 25r CONDVAR 4 25r RECEIVE 5 25r RECEIVE 6 25r CONDVAR 7 25r CONDVAR 8 25r CONDVAR 9 25r CONDVAR 10 25r CONDVAR 
+# 2026-11-15T15:56:26Z label=r7-watcher-after-restart trials=3 spinners=4 seconds=2 host_load=5.90 7.44 9.06
+trial 1 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=29 spinners: relays=energised relays energised changed_ns 194660062681 off_reason coil state RUN power-permitted since 2.6 s first-out none 
+trial 2 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=4 spinners: relays=energised relays energised changed_ns 194660062681 off_reason coil state RUN power-permitted since 5.3 s first-out none 
+trial 3 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=8 spinners: relays=energised relays energised changed_ns 194660062681 off_reason coil state RUN power-permitted since 8.1 s first-out none 
+killing zonewatch 4796449
+vision    zonewatch pid 5922849, last permit 10 ms ago, 0 in zone
+ 1 25r SIGWAITINFO 2 20r RECEIVE 3 25r CONDVAR 4 25r RECEIVE 5 25r RECEIVE 6 25r CONDVAR 7 25r CONDVAR 8 25r CONDVAR 9 25r CONDVAR 10 25r CONDVAR 
+# 2026-11-15T15:56:45Z label=r7-watcher-after-restart trials=3 spinners=4 seconds=2 host_load=5.94 7.35 8.99
+trial 1 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=7 spinners: relays=energised relays energised changed_ns 213130039049 off_reason coil state RUN power-permitted since 2.6 s first-out none 
+trial 2 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=58 spinners: relays=energised relays energised changed_ns 213130039049 off_reason coil state RUN power-permitted since 5.4 s first-out none 
+trial 3 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=38 spinners: relays=energised relays energised changed_ns 213130039049 off_reason coil state RUN power-permitted since 8.2 s first-out none 

@@ -1,0 +1,227 @@
+{
+ "trace": "logs/qemu/latency-idle/trace.txt",
+ "cycles_per_sec": 2995466654,
+ "events": 6168,
+ "frames_in_hand": 1200,
+ "zone_stops": 15,
+ "stops": [
+  {
+   "frame": 177,
+   "flags": 2,
+   "camera_to_hand": 6.673,
+   "inference": 93.744,
+   "ipc": 0.012,
+   "driver": 0.06,
+   "to_relays": 0.013,
+   "camera_to_line": 100.489
+  },
+  {
+   "frame": 246,
+   "flags": 2,
+   "camera_to_hand": 0.378,
+   "inference": 100.088,
+   "ipc": 0.012,
+   "driver": 0.048,
+   "to_relays": 0.011,
+   "camera_to_line": 100.526
+  },
+  {
+   "frame": 280,
+   "flags": 2,
+   "camera_to_hand": 0.376,
+   "inference": 58.04,
+   "ipc": 0.015,
+   "driver": 0.053,
+   "to_relays": 0.01,
+   "camera_to_line": 58.483
+  },
+  {
+   "frame": 329,
+   "flags": 2,
+   "camera_to_hand": 0.385,
+   "inference": 83.561,
+   "ipc": 0.011,
+   "driver": 0.026,
+   "to_relays": 0.008,
+   "camera_to_line": 83.983
+  },
+  {
+   "frame": 397,
+   "flags": 2,
+   "camera_to_hand": 14.321,
+   "inference": 86.557,
+   "ipc": 0.012,
+   "driver": 0.033,
+   "to_relays": 0.012,
+   "camera_to_line": 100.923
+  },
+  {
+   "frame": 573,
+   "flags": 2,
+   "camera_to_hand": 0.912,
+   "inference": 54.996,
+   "ipc": 0.013,
+   "driver": 0.06,
+   "to_relays": 0.01,
+   "camera_to_line": 55.981
+  },
+  {
+   "frame": 645,
+   "flags": 2,
+   "camera_to_hand": 0.918,
+   "inference": 85.611,
+   "ipc": 0.021,
+   "driver": 0.078,
+   "to_relays": 0.017,
+   "camera_to_line": 86.628
+  },
+  {
+   "frame": 679,
+   "flags": 2,
+   "camera_to_hand": 31.467,
+   "inference": 94.56,
+   "ipc": 0.018,
+   "driver": 0.051,
+   "to_relays": 0.015,
+   "camera_to_line": 126.096
+  },
+  {
+   "frame": 728,
+   "flags": 2,
+   "camera_to_hand": 0.898,
+   "inference": 82.877,
+   "ipc": 0.014,
+   "driver": 0.033,
+   "to_relays": 0.01,
+   "camera_to_line": 83.823
+  },
+  {
+   "frame": 796,
+   "flags": 2,
+   "camera_to_hand": 55.63,
+   "inference": 98.632,
+   "ipc": 0.017,
+   "driver": 0.053,
+   "to_relays": 0.015,
+   "camera_to_line": 154.333
+  },
+  {
+   "frame": 973,
+   "flags": 2,
+   "camera_to_hand": 1.01,
+   "inference": 86.543,
+   "ipc": 0.016,
+   "driver": 0.064,
+   "to_relays": 0.017,
+   "camera_to_line": 87.633
+  },
+  {
+   "frame": 1045,
+   "flags": 2,
+   "camera_to_hand": 0.958,
+   "inference": 92.566,
+   "ipc": 0.012,
+   "driver": 0.063,
+   "to_relays": 0.009,
+   "camera_to_line": 93.598
+  },
+  {
+   "frame": 1079,
+   "flags": 2,
+   "camera_to_hand": 45.053,
+   "inference": 101.412,
+   "ipc": 0.031,
+   "driver": 0.114,
+   "to_relays": 0.036,
+   "camera_to_line": 146.609
+  },
+  {
+   "frame": 1128,
+   "flags": 2,
+   "camera_to_hand": 0.974,
+   "inference": 61.428,
+   "ipc": 0.019,
+   "driver": 0.051,
+   "to_relays": 0.013,
+   "camera_to_line": 62.472
+  },
+  {
+   "frame": 1196,
+   "flags": 2,
+   "camera_to_hand": 60.658,
+   "inference": 56.148,
+   "ipc": 0.01,
+   "driver": 0.033,
+   "to_relays": 0.006,
+   "camera_to_line": 116.848
+  }
+ ],
+ "per_stop": {
+  "camera_to_hand": {
+   "n": 15,
+   "min": 0.376,
+   "median": 0.974,
+   "p95": 55.63,
+   "p99": 60.658,
+   "max": 60.658
+  },
+  "inference": {
+   "n": 15,
+   "min": 54.996,
+   "median": 86.543,
+   "p95": 100.088,
+   "p99": 101.412,
+   "max": 101.412
+  },
+  "ipc": {
+   "n": 15,
+   "min": 0.01,
+   "median": 0.014,
+   "p95": 0.021,
+   "p99": 0.031,
+   "max": 0.031
+  },
+  "driver": {
+   "n": 15,
+   "min": 0.026,
+   "median": 0.053,
+   "p95": 0.078,
+   "p99": 0.114,
+   "max": 0.114
+  },
+  "to_relays": {
+   "n": 15,
+   "min": 0.006,
+   "median": 0.012,
+   "p95": 0.017,
+   "p99": 0.036,
+   "max": 0.036
+  },
+  "camera_to_line": {
+   "n": 15,
+   "min": 55.981,
+   "median": 93.598,
+   "p95": 146.609,
+   "p99": 154.333,
+   "max": 154.333
+  }
+ },
+ "all_frames": {
+  "inference": {
+   "n": 1200,
+   "min": 42.386,
+   "median": 74.499,
+   "p95": 108.987,
+   "p99": 114.001,
+   "max": 126.493
+  },
+  "decision_to_permit": {
+   "n": 1200,
+   "min": 0.005,
+   "median": 0.015,
+   "p95": 0.022,
+   "p99": 0.031,
+   "max": 0.109
+  }
+ }
+}

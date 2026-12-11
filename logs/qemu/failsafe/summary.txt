@@ -1,0 +1,4 @@
+camera-stall: 20/20 released; reason {'coil': 20}; first-out {'heartbeat-late': 20}; ms min/median/p95/max 151.542/235.656/260.575/261.829
+vision-hang: 20/20 released; reason {'coil': 20}; first-out {'heartbeat-late': 20}; ms min/median/p95/max 97.979/155.973/180.649/200.317
+vision-crash: 20/20 released; reason {'coil': 20}; first-out {'vision-closed': 20}; ms min/median/p95/max 1.527/2.186/2.566/3.629
+driver-kill: 20/20 released; reason {'watchdog': 20}; first-out {'(estopd gone)': 20}; ms min/median/p95/max 41.075/46.183/49.913/50.159; after restart {'STOPPED power-up': 20}

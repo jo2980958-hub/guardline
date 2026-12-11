@@ -1,0 +1,3 @@
+QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:591MB/1023MB BootTime:Dec 11 15:36:05 UTC 2026
+Processes: 38, Threads: 221

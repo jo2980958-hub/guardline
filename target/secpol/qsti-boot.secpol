@@ -1,0 +1,121 @@
+# Additions for the QEMU quick-start image, whose policy is built into the IFS
+# and pushed by the IFS start-up script before SLM starts any service
+# (tools/qemu/make_ifs_P20.sh with a policy; compile with image-types.secpol and
+# guardline.secpol: tools/qemu/make_qsti_secpol.sh).
+# slm-init (started by the IFS script, before any rule could type it) stays
+# `default`. Every service it starts runs in `qsti_t` (make_ifs_P20.sh adds
+# <SLM:type>qsti_t</SLM:type> to the image's slm.cfg), and so do the shells
+# and logins those services start. The five services that switch to their own
+# service uid at start-up (slogger2 21, devb 20, random 22, pipe 24, dumper 30)
+# run in `qsti_svc_t`, which keeps its abilities after the switch; no login can
+# enter it.
+type default;
+type qsti_t;
+type qsti_svc_t;
+allow_attach default /dev/slm-init;
+
+# Custom abilities the image's servers check (libc's iofunc layer, io-blk,
+# io-sock). Root holds them on an image without a policy; a typed process holds
+# only the ones its type is granted (measured: mount fails with "Permission
+# denied" without vfs/mount-blk).
+ability connect/vc;
+ability iofunc/chown;
+ability iofunc/dup;
+ability iofunc/exec;
+ability iofunc/read;
+ability network/admin;
+ability network/ipsec;
+ability network/jailroot;
+ability network/privport;
+ability network/rawsocket;
+ability network/reuseport;
+ability vfs/fs-control;
+ability vfs/mount-blk;
+ability vfs/pregrow;
+ability vfs/relearn;
+ability vfs/stats-clear;
+
+# Under a policy, slm-init must start every service with a type, and a process
+# spawned with a type holds only the abilities the policy grants that type.
+# The image's services are root processes, so `qsti_t` gets the abilities
+# root holds on an image without a policy, for the root domain only: a login
+# (uid 1000) is in `qsti_t` too and gains nothing from this rule. `unlock`
+# lets a service narrow its own abilities as it does without a policy.
+allow qsti_t self:ability {
+    unlock
+    # root (and only root: no nonroot here) may open any channel, /dev/estop
+    # included, as the operator's tools do; an unranged channel_connect grants none
+    channel_connect:default,qsti_t,qsti_svc_t,slm_t,estopd_t,estopd_run_t,gpiosim_t,zonewatch_t,guardpanel_t,sensorwatch_t
+    able_create able_priv aps_root child_newapp chroot clockset
+    confset connection container_create container_destroy container_query
+    cpumode default_timer_tolerance dumper event fork getid
+    high_resolution_timer hyp interrupt io kpipe_create
+    mac_policy map_fixed mem_add mem_global mem_lock mem_peer mem_phys
+    mem_special mountifs msg_queue pathspace path_trust pgrp power priority
+    privreg prot_exec prot_write_and_exec public_channel rconstraint reboot
+    rlimit rlimit_peer rsrcdbmgr runstate runstate_burst schedule server_monitor
+    session setcontainerid setgid settypeid setuid sigev_thread signal spawn
+    spawn_setgid spawn_setuid srandom swap timer trace umask untrusted_exec wait
+    xprocess_able xprocess_debug xprocess_mem_read xprocess_query
+    connect/vc iofunc/chown iofunc/dup iofunc/exec iofunc/read network/admin
+    network/ipsec network/jailroot network/privport network/rawsocket network/reuseport
+    vfs/fs-control vfs/mount-blk vfs/pregrow vfs/relearn vfs/stats-clear
+};
+# The services with their own service uid keep the same set after the switch
+# (nonroot), except settypeid: they never change type. Only slm-init's
+# slm.cfg starts anything in this type.
+allow qsti_svc_t self:ability {
+    nonroot unlock
+    able_create able_priv aps_root channel_connect child_newapp chroot clockset
+    confset connection container_create container_destroy container_query
+    cpumode default_timer_tolerance dumper event fork getid
+    high_resolution_timer hyp interrupt io kpipe_create
+    mac_policy map_fixed mem_add mem_global mem_lock mem_peer mem_phys
+    mem_special mountifs msg_queue pathspace path_trust pgrp power priority
+    privreg prot_exec prot_write_and_exec public_channel rconstraint reboot
+    rlimit rlimit_peer rsrcdbmgr runstate runstate_burst schedule server_monitor
+    session setcontainerid setgid setuid sigev_thread signal spawn
+    spawn_setgid spawn_setuid srandom swap timer trace umask untrusted_exec wait
+    xprocess_able xprocess_debug xprocess_mem_read xprocess_query
+    connect/vc iofunc/chown iofunc/dup iofunc/exec iofunc/read network/admin
+    network/ipsec network/jailroot network/privport network/rawsocket network/reuseport
+    vfs/fs-control vfs/mount-blk vfs/pregrow vfs/relearn vfs/stats-clear
+};
+
+# What `qsti_t` may attach: exactly the paths the quick-start services
+# register at boot, no wildcard over the path space. /dev/estop, /dev/gpio and
+# /dev/slm-guardline are not here, so no process of the image, root or not, can
+# register them, not even while estopd is down for a restart. The leading `*`
+# on each path accepts any resmgr file type (devb's mounts are _FTYPE_MOUNT,
+# for example); it does not widen the path.
+allow_attach { qsti_t qsti_svc_t } {
+    */ */boot */data */usr */sys */sys/...
+    */dev/hd0 */dev/hd0t177 */dev/hd0t178 */dev/hd0t179
+    */dev/console */dev/ser1 */dev/ser2 */dev/pipe */dev/mqueue */dev/random */dev/urandom
+    */dev/slog */dev/slog2 */dev/slog2/... */dev/fsmgr */dev/fsnotify */dev/pci */dev/pci/...
+    */dev/io-sock */dev/socket */dev/socket/... */dev/bpf */dev/netmap */dev/pf */dev/pfil */dev/tap */dev/tun */dev/vmnet
+    */dev/ptyp0 */dev/ptyp1 */dev/ptyp2 */dev/ptyp3 */dev/ptyp4 */dev/ptyp5 */dev/ptyp6 */dev/ptyp7
+    */dev/ttyp0 */dev/ttyp1 */dev/ttyp2 */dev/ttyp3 */dev/ttyp4 */dev/ttyp5 */dev/ttyp6 */dev/ttyp7
+    */dev/usb */dev/usb/... */dev/io-hid */dev/io-hid/... */dev/screen */dev/screen/...
+    */dev/dri */dev/dri/... */dev/drisnd */dev/drisnd/... */dev/udmabuf
+    */dev/mm-renderer */dev/sensor */dev/sensor/... */dev/name/local/gltracelogger */dev/name/local/gltracelogger/...
+    */proc/dumper */dev/profiler
+};
+allow_link { default qsti_t qsti_svc_t } /...;
+
+# Channels take the type of the process that creates them, and a process may
+# only connect to a `default` channel unless a rule says otherwise. The
+# image's channels are now `qsti_t`, so name who may connect to them (root
+# also has channel_connect through the ability rule above). Nothing here lets
+# `qsti_t` reach estopd_t or gpiosim_t: a non-root login cannot open /dev/estop.
+allow { default qsti_t qsti_svc_t slm_t estopd_t estopd_run_t gpiosim_t zonewatch_t guardpanel_t sensorwatch_t }
+      { qsti_t qsti_svc_t } : channel connect;
+
+# Our SLM instance (on -T slm_t slm ...): starts each component as a new
+# application in its type and uid. settypeid comes from guardline.secpol.
+allow slm_t self : ability {
+    spawn fork wait signal priority schedule setuid setgid spawn_setuid spawn_setgid
+    pathspace public_channel getid session pgrp rlimit umask prot_exec child_newapp
+};
+allow_attach slm_t /dev/slm-guardline;
+allow slm_t { estopd_t estopd_run_t gpiosim_t } : channel connect;

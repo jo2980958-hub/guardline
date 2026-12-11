@@ -1,0 +1,8 @@
+killing 1642535
+vision    zonewatch pid 3317793, last permit 94 ms ago, 0 in zone
+ 1 25r 2 20r 3 10r 4 25r 5 10r 6 30r 7 21r 8 11r 9 11r 10 29r 
+# 2026-11-15T15:55:13Z label=r7-sensorP25-after-restart trials=4 spinners=4 seconds=2 host_load=6.59 7.89 9.32
+trial 1 uid=1000 stop_after_last_ms=198 stop_after_first_ms=198 start_spread_ms=0 spinners: relays=released relays released changed_ns 121747007209 off_reason coil state STOPPED heartbeat-late since 1.9 s first-out heartbeat-late 
+trial 2 uid=1000 stop_after_last_ms=152 stop_after_first_ms=153 start_spread_ms=1 spinners: relays=released relays released changed_ns 125339010577 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 
+trial 3 uid=1000 stop_after_last_ms=163 stop_after_first_ms=163 start_spread_ms=0 spinners: relays=released relays released changed_ns 129045004042 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 
+trial 4 uid=1000 stop_after_last_ms=200 stop_after_first_ms=250 start_spread_ms=50 spinners: relays=released relays released changed_ns 133753008702 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 

@@ -1,0 +1,54 @@
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1ubuntu1)
+
+
+iPXE (https://ipxe.org) 00:02.0 CA00 PCI2.10 PnP PMM+7EFC7B50+7EF07B50 CA00
+Press Ctrl-B to configure iPXE (PCI 00:02.0)...                                                                               
+
+
+Booting from ROM..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+overriding mask for controller 2, vector_base 0
+---> Loading security policy
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+No user exists for uid 0
+chown: /data/var/ssh/ssh_host_rsa_key*: No such file or directory
+No user exists for uid 0
+chown: /data/var/ssh/ssh_host_ed25519_key*: No such file or directory
+sshd: no hostkeys available -- exiting.
+---> Starting misc
+---> Starting io-hid
+Unable to access /dev/io-hid/io-hid
+---> waitfor /dev/io-hid/io-hid failed.
+chown: /dev/io-hid/io-hid: No such file or directory
+---> Starting Screen...
+    0.01s real     0.00s user     0.00s system
+Unable to access /dev/screen/
+   15.01s real     0.01s user     0.00s system
+---> waitfor /dev/screen/ failed.
+/system/etc/startup/post_startup.sh[62]: cannot create /dev/screen/command: No such file or directory
+---> Error Screen not available.  Sensor framework will not be started.
+
+To exit QEMU, type <ctrl>a x
+
+[?7h
+ERROR: Failed to launch mm-renderer. No multimedia playback will be available.
+
+Generating VNC server password file
+Process count:21
+Startup complete
+QNX qnxqemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64

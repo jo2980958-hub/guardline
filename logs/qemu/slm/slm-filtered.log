@@ -1,0 +1,31 @@
+estopd: privileges: no policy: now non-root; every ability except priority denied and locked
+estopd: /dev/estop ready, gpio /dev/gpio/msg, heartbeat 200 ms, tick 10 ms
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[0;93m2026-11-13 23:36:47.099275 [W:onnxruntime:zonewatch, cpuid_info.cc:95 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+zonewatch: vision channel claimed, deadline 200 ms
+slm: Component 'guardline-zonewatch' (pid 1855525) terminated by uncaught signal 9
+[0;93m2026-11-13 23:37:15.785010 [W:onnxruntime:zonewatch, cpuid_info.cc:95 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+zonewatch: vision channel claimed, deadline 200 ms
+slm: Component 'guardline-estopd' (pid 1835047) terminated by uncaught signal 9
+zonewatch: permit failed (Bad file descriptor); reconnecting
+estopd: privileges: no policy: now non-root; every ability except priority denied and locked
+estopd: /dev/estop ready, gpio /dev/gpio/msg, heartbeat 200 ms, tick 10 ms
+zonewatch: vision channel claimed, deadline 200 ms
+slm: Component 'guardline-panel' (pid 1855528) terminated by uncaught signal 9
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+slm: Component 'guardline-zonewatch' (pid 2420773) terminated by uncaught signal 9
+[0;93m2026-11-13 23:37:30.674237 [W:onnxruntime:zonewatch, cpuid_info.cc:95 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+zonewatch: vision channel claimed, deadline 200 ms
+slm: Component 'guardline-estopd' (pid 2826275) terminated by uncaught signal 9
+zonewatch: permit failed (Bad file descriptor); reconnecting
+estopd: privileges: no policy: now non-root; every ability except priority denied and locked
+estopd: /dev/estop ready, gpio /dev/gpio/msg, heartbeat 200 ms, tick 10 ms
+zonewatch: vision channel claimed, deadline 200 ms
+slm: Component 'guardline-panel' (pid 3629095) terminated by uncaught signal 9
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+slm: Component 'guardline-zonewatch' (pid 4411433) terminated by uncaught signal 9
+slm: Component 'guardline-estopd' (pid 4968485) terminated by uncaught signal 9
+estopd: privileges: no policy: now non-root; every ability except priority denied and locked
+estopd: /dev/estop ready, gpio /dev/gpio/msg, heartbeat 200 ms, tick 10 ms
+slm: Component 'guardline-panel' (pid 6574115) terminated by uncaught signal 9
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.

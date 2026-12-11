@@ -1,0 +1,30 @@
+# 2026-11-14T19:38:05Z host uptime:  19:38:05 up  8:17,  1 user,  load average: 6.08, 9.67, 12.08
+     pid Arguments
+       1 procnto-smp-instr -mr -d 022 -u 066 -F 2000 -P 20 
+QNX qnxqemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+## as uid 1000 (ssh login, no policy):
+1000
+on -p 63f:
+on: Operation not permitted (/tmp/spin)
+on -p 21f:
+on: Operation not permitted (/tmp/spin)
+on -p 20f:
+on: Operation not permitted (/tmp/spin)
+on -p 19f:
+start_ns 31779877488 end_ns 31779877838 pol=FIFO prio=19
+on -p 10f:
+start_ns 31788584132 end_ns 31788584396 pol=FIFO prio=10
+spin self-raise to 63:
+setscheduler FIFO 63 refused: Operation not permitted
+start_ns 31795546428 end_ns 31795546808 pol=RR prio=10
+## guardline stop path (root SLM):
+  827414   1 sensor              21r  SIGWAITINFO   
+  827414   2 sensor              19r  RECEIVE       
+  827414   3 sensor              21r  CONDVAR       
+  827414   4 sensor              21r  RECEIVE       
+  827414   5 sensor              10r  RECEIVE       
+  852005   1 gpiosim             65f  RECEIVE       
+  852006   1 estopd              65f  RECEIVE       
+  852006   2 estopd              66f  RECEIVE       
+  852006   3 estopd              70f  NANOSLEEP     
+# host uptime at end:  14:56:15 up 1 day,  3:36,  1 user,  load average: 10.97, 10.28, 11.15

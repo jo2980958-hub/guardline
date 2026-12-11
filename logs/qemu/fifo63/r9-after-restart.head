@@ -1,0 +1,9 @@
+killing zonewatch 76681243
+active    none
+vision    zonewatch pid 86253604, last permit 64 ms ago, 0 in zone
+ 1 25r SensorService 2 25r SensorResMgr 3 25r viewfinder_writer 4 25r SensorResMgr 5 20r SensorResMgr 6 25r ScreenPoster 7 25r decodeStatus 8 25r mp4_reader42 9 25r ue42@EncodedVideoOut 10 25r IspPreview 
+trial 1 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=64 spinners: relays=energised relays energised changed_ns 766483107765 off_reason coil state RUN power-permitted since 2.7 s first-out none 
+trial 2 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=1573 spinners: relays=energised relays energised changed_ns 766483107765 off_reason coil state RUN power-permitted since 7.1 s first-out none 
+trial 3 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=53 spinners: relays=energised relays energised changed_ns 766483107765 off_reason coil state RUN power-permitted since 9.9 s first-out none 
+trial 4 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=7 spinners: relays=energised relays energised changed_ns 766483107765 off_reason coil state RUN power-permitted since 12.7 s first-out none 
+trial 5 uid=1000 stop_after_last_ms=1181 stop_after_first_ms=1181 start_spread_ms=0 spinners: relays=released relays released changed_ns 781026899881 off_reason coil state STOPPED zone-occupied since 1.0 s first-out zone-occupied 

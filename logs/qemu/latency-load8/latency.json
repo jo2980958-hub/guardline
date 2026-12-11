@@ -1,0 +1,187 @@
+{
+ "trace": "logs/qemu/latency-load8/trace.txt",
+ "cycles_per_sec": 2995466654,
+ "events": 6202,
+ "frames_in_hand": 1200,
+ "zone_stops": 11,
+ "stops": [
+  {
+   "frame": 175,
+   "flags": 2,
+   "camera_to_hand": 1.21,
+   "inference": 73.965,
+   "ipc": 0.017,
+   "driver": 0.031,
+   "to_relays": 0.015,
+   "camera_to_line": 75.222
+  },
+  {
+   "frame": 247,
+   "flags": 2,
+   "camera_to_hand": 1.154,
+   "inference": 91.066,
+   "ipc": 0.014,
+   "driver": 0.028,
+   "to_relays": 0.01,
+   "camera_to_line": 92.261
+  },
+  {
+   "frame": 330,
+   "flags": 2,
+   "camera_to_hand": 21.13,
+   "inference": 92.745,
+   "ipc": 0.021,
+   "driver": 0.04,
+   "to_relays": 0.019,
+   "camera_to_line": 113.936
+  },
+  {
+   "frame": 396,
+   "flags": 2,
+   "camera_to_hand": 90.852,
+   "inference": 90.487,
+   "ipc": 0.017,
+   "driver": 0.031,
+   "to_relays": 0.013,
+   "camera_to_line": 181.387
+  },
+  {
+   "frame": 573,
+   "flags": 2,
+   "camera_to_hand": 1.128,
+   "inference": 83.782,
+   "ipc": 0.015,
+   "driver": 0.03,
+   "to_relays": 0.014,
+   "camera_to_line": 84.955
+  },
+  {
+   "frame": 644,
+   "flags": 2,
+   "camera_to_hand": 1.141,
+   "inference": 71.785,
+   "ipc": 0.011,
+   "driver": 0.021,
+   "to_relays": 0.007,
+   "camera_to_line": 72.957
+  },
+  {
+   "frame": 792,
+   "flags": 2,
+   "camera_to_hand": 93.588,
+   "inference": 109.74,
+   "ipc": 0.017,
+   "driver": 0.031,
+   "to_relays": 0.009,
+   "camera_to_line": 203.376
+  },
+  {
+   "frame": 951,
+   "flags": 2,
+   "camera_to_hand": 80.803,
+   "inference": 116.58,
+   "ipc": 0.021,
+   "driver": 0.037,
+   "to_relays": 0.017,
+   "camera_to_line": 197.441
+  },
+  {
+   "frame": 1015,
+   "flags": 2,
+   "camera_to_hand": 82.057,
+   "inference": 124.517,
+   "ipc": 0.019,
+   "driver": 0.042,
+   "to_relays": 0.017,
+   "camera_to_line": 206.635
+  },
+  {
+   "frame": 1096,
+   "flags": 2,
+   "camera_to_hand": 1.713,
+   "inference": 109.213,
+   "ipc": 0.015,
+   "driver": 0.026,
+   "to_relays": 0.011,
+   "camera_to_line": 110.967
+  },
+  {
+   "frame": 1164,
+   "flags": 2,
+   "camera_to_hand": 90.072,
+   "inference": 83.227,
+   "ipc": 0.018,
+   "driver": 0.028,
+   "to_relays": 0.014,
+   "camera_to_line": 173.345
+  }
+ ],
+ "per_stop": {
+  "camera_to_hand": {
+   "n": 11,
+   "min": 1.128,
+   "median": 21.13,
+   "p95": 93.588,
+   "p99": 93.588,
+   "max": 93.588
+  },
+  "inference": {
+   "n": 11,
+   "min": 71.785,
+   "median": 91.066,
+   "p95": 124.517,
+   "p99": 124.517,
+   "max": 124.517
+  },
+  "ipc": {
+   "n": 11,
+   "min": 0.011,
+   "median": 0.017,
+   "p95": 0.021,
+   "p99": 0.021,
+   "max": 0.021
+  },
+  "driver": {
+   "n": 11,
+   "min": 0.021,
+   "median": 0.031,
+   "p95": 0.042,
+   "p99": 0.042,
+   "max": 0.042
+  },
+  "to_relays": {
+   "n": 11,
+   "min": 0.007,
+   "median": 0.014,
+   "p95": 0.019,
+   "p99": 0.019,
+   "max": 0.019
+  },
+  "camera_to_line": {
+   "n": 11,
+   "min": 72.957,
+   "median": 113.936,
+   "p95": 206.635,
+   "p99": 206.635,
+   "max": 206.635
+  }
+ },
+ "all_frames": {
+  "inference": {
+   "n": 1200,
+   "min": 59.388,
+   "median": 83.699,
+   "p95": 123.539,
+   "p99": 150.298,
+   "max": 162.023
+  },
+  "decision_to_permit": {
+   "n": 1200,
+   "min": 0.007,
+   "median": 0.016,
+   "p95": 0.023,
+   "p99": 0.039,
+   "max": 0.067
+  }
+ }
+}

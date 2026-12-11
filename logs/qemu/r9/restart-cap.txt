@@ -1,0 +1,60 @@
+19:05:53
+kill 1: active    zone-occupied
+kill 2: active    zone-occupied
+kill 3: active    no-vision
+kill 4: active    no-vision
+slay: Unable to find process 'zonewatch'
+kill 5: active    zone-occupied
+state     STOPPED power-up
+since     133.0 s
+first-out power-up
+active    none
+reset     ready
+outputs   power off, stop-request on
+inputs    estop-a ok, estop-b ok, door closed, reset up, relays released
+vision    zonewatch pid 69025832, last permit 26 ms ago, 0 in zone
+permits   ok 1219, rejected 0
+stops     0
+/system/bin/estopctl
+state     RUN power-permitted
+since     1.0 s
+first-out none
+active    none
+reset     not needed
+69025832 usr/bin/zonewatch                                                                
+19:06:22
+19:06:22 kill 1: active    no-vision
+19:06:28 kill 2: active    no-vision vision-abandoned
+19:06:35 kill 3: active    no-vision vision-abandoned
+19:06:42 kill 4: active    no-vision vision-abandoned
+19:06:51 kill 5: active    no-vision vision-abandoned
+19:06:59
+state     STOPPED vision-closed
+since     37.2 s
+first-out vision-closed
+active    no-vision vision-abandoned
+reset     blocked
+outputs   power off, stop-request on
+inputs    estop-a ok, estop-b ok, door closed, reset up, relays released
+vision    none
+permits   ok 1321, rejected 0
+stops     1
+      37.2 s ago  vision-closed
+-- estopctl reset
+estopctl: reset refused: still present: no-vision unknown
+state     STOPPED vision-closed
+since     38.2 s
+first-out vision-closed
+active    zone-occupied vision-abandoned
+reset     blocked
+Nov 15 19:06:50.798                estopd.65667108               estopd      0  estopd: vision channel claimed by zonewatch pid 73420840
+Nov 15 19:06:50.936                estopd.65667108               estopd      0  estopd: vision channel closed
+Nov 15 19:07:00.418                estopd.65667108               estopd      0  estopd: vision channel claimed by zonewatch pid 73826344
+-rwxr-xr-x  1 root root 39544 2026-11-13 23:36 /system/bin/estopctl
+-rwxr-xr-x  1 root root 39544 2026-11-13 23:36 /usr/bin/estopctl
+estopctl: reset refused: still present: vision-abandoned
+state     STOPPED vision-closed
+since     76.4 s
+first-out vision-closed
+active    vision-abandoned
+reset     blocked

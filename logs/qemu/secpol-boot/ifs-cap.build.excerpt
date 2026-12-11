@@ -1,0 +1,3 @@
+22:    [+keeplinked uid=0 gid=0 perms=0700 ] LDQNX=/proc/boot/ldqnx-64.so.2 CONFIG_PATH=/proc/boot:/system/etc procnto-smp-instr -P 20 -mr -d 0777 -u 0777  
+37:    secpolpush
+212:bin/secpolpush

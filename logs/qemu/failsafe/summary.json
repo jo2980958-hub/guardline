@@ -1,0 +1,65 @@
+{
+ "camera-stall": {
+  "trials": 20,
+  "released": 20,
+  "off_reason": {
+   "coil": 20
+  },
+  "first_out": {
+   "heartbeat-late": 20
+  },
+  "errors": [],
+  "min_ms": 151.542,
+  "median_ms": 235.656,
+  "p95_ms": 260.575,
+  "max_ms": 261.829
+ },
+ "vision-hang": {
+  "trials": 20,
+  "released": 20,
+  "off_reason": {
+   "coil": 20
+  },
+  "first_out": {
+   "heartbeat-late": 20
+  },
+  "errors": [],
+  "min_ms": 97.979,
+  "median_ms": 155.973,
+  "p95_ms": 180.649,
+  "max_ms": 200.317
+ },
+ "vision-crash": {
+  "trials": 20,
+  "released": 20,
+  "off_reason": {
+   "coil": 20
+  },
+  "first_out": {
+   "vision-closed": 20
+  },
+  "errors": [],
+  "min_ms": 1.527,
+  "median_ms": 2.186,
+  "p95_ms": 2.566,
+  "max_ms": 3.629
+ },
+ "driver-kill": {
+  "trials": 20,
+  "released": 20,
+  "off_reason": {
+   "watchdog": 20
+  },
+  "first_out": {
+   "(estopd gone)": 20
+  },
+  "errors": [],
+  "min_ms": 41.075,
+  "median_ms": 46.183,
+  "p95_ms": 49.913,
+  "max_ms": 50.159,
+  "after_restart": {
+   "STOPPED power-up": 20
+  }
+ }
+}

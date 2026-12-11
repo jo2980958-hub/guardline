@@ -1,0 +1,12 @@
+# Stand-ins for the image policy's own service types, only so that
+# guardline.secpol compiles on its own:
+#   secpolcompile target/secpol/image-types.secpol target/secpol/guardline.secpol
+# When merging into a real image policy, DROP this file and use that
+# policy's names (find them on the target with `pidin -f a_n` and
+# `secpol -t <type>`).
+type slm_t;
+type rpi_gpio_t;
+type devb_t;
+type sensor_t;
+type screen_t;
+type slogger2_t;

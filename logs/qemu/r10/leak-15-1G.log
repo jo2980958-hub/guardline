@@ -1,0 +1,62 @@
+ 19:37:14 up 1 day,  8:17,  1 user,  load average: 3.63, 5.10, 5.52
+== 19:37:12 before
+CPU:X86_64 Release:8.0.0  FreeMem:413MB/1023MB 
+screen threads 97 data 57M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 263 data 89M
+state     RUN power-permitted
+vision    zonewatch pid 86405152, last permit 43 ms ago, 0 in zone
+permits   ok 1225, rejected 0
+kill 1 old 86405152 new 130920487 wait 1300ms
+kill 2 old 130920487 new 131731495 wait 2100ms
+kill 3 old 131731495 new 132784167 wait 2900ms
+kill 4 old 132784167 new 134094887 wait 3800ms
+kill 5 old 134094887 new 135712807 wait 4600ms
+== 19:37:31 after 5 kills
+CPU:X86_64 Release:8.0.0  FreeMem:418MB/1023MB 
+screen threads 97 data 57M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 253 data 72M
+state     STOPPED vision-closed
+vision    zonewatch pid 135712807, last permit 48 ms ago, 1 in zone
+permits   ok 1235, rejected 0
+kill 6 old 135712807 new 137670695 wait 5500ms
+kill 7 old 137670695 new 139825191 wait 6400ms
+kill 8 old 139825191 new 142254119 wait 7200ms
+kill 9 old 142254119 new 144936999 wait 8100ms
+kill 10 old 144936999 new 147849255 wait 9000ms
+== 19:38:13 after 10 kills
+CPU:X86_64 Release:8.0.0  FreeMem:418MB/1023MB 
+screen threads 97 data 57M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 254 data 74M
+state     STOPPED vision-closed
+vision    zonewatch pid 147849255, last permit 2 ms ago, 1 in zone
+permits   ok 1246, rejected 0
+kill 11 old 147849255 new 149880871 wait 5500ms
+kill 12 old 149880871 new 151973927 wait 6400ms
+kill 13 old 151973927 new 154492967 wait 7300ms
+kill 14 old 154492967 new 157163563 wait 8100ms
+kill 15 old 157163563 new 158769191 wait 4600ms
+== 19:38:51 after 15 kills
+CPU:X86_64 Release:8.0.0  FreeMem:417MB/1023MB 
+screen threads 97 data 57M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 253 data 72M
+state     STOPPED vision-closed
+vision    zonewatch pid 158769191, last permit 42 ms ago, 1 in zone
+permits   ok 1255, rejected 0
+== 19:38:56 end (+5 s)
+CPU:X86_64 Release:8.0.0  FreeMem:418MB/1023MB 
+screen threads 97 data 57M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 263 data 89M
+state     STOPPED vision-closed
+vision    zonewatch pid 158769191, last permit 50 ms ago, 0 in zone
+permits   ok 1307, rejected 0
+ 19:38:58 up 1 day,  8:18,  1 user,  load average: 2.97, 4.47, 5.25

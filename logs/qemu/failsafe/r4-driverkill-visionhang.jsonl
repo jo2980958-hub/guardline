@@ -1,0 +1,6 @@
+{"fault": "driver-kill", "inject_ns": 96409350602, "released": true, "relays_dropped_ns": 96521313970, "off_reason": "watchdog", "first_out": "(estopd gone)", "inject_to_relays_ms": 111.963, "after_restart": "STOPPED power-up", "trial": 0}
+{"fault": "driver-kill", "inject_ns": 101359118291, "released": true, "relays_dropped_ns": 101474994104, "off_reason": "watchdog", "first_out": "(estopd gone)", "inject_to_relays_ms": 115.876, "after_restart": "STOPPED power-up", "trial": 1}
+{"fault": "driver-kill", "inject_ns": 106278820576, "released": true, "relays_dropped_ns": 106393995463, "off_reason": "watchdog", "first_out": "(estopd gone)", "inject_to_relays_ms": 115.175, "after_restart": "STOPPED power-up", "trial": 2}
+{"fault": "vision-hang", "inject_ns": 111205015392, "released": true, "relays_dropped_ns": 111398016274, "off_reason": "coil", "first_out": "heartbeat-late", "inject_to_relays_ms": 193.001, "trial": 0}
+{"fault": "vision-hang", "inject_ns": 116337663523, "released": true, "relays_dropped_ns": 116519016092, "off_reason": "coil", "first_out": "heartbeat-late", "inject_to_relays_ms": 181.353, "trial": 1}
+{"fault": "vision-hang", "inject_ns": 121327119370, "released": true, "relays_dropped_ns": 121480998991, "off_reason": "coil", "first_out": "heartbeat-late", "inject_to_relays_ms": 153.88, "trial": 2}

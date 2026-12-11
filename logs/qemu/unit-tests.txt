@@ -1,0 +1,9 @@
+QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+== test_core
+21 tests, 0 failed
+== test_core_inputs
+16 tests, 0 failed
+== test_vision
+  (skipped on QNX: no ffmpeg; frames come from libcamapi)
+ok   file_source_stamps_capture_schedule
+14 tests, 0 failed

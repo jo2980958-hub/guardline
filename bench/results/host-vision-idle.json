@@ -1,0 +1,49 @@
+{
+  "label": "idle",
+  "date": "2026-11-05T21:15:11Z",
+  "platform": "Linux host adapter (estopd_host + plantsim + zonewatch), NOT QNX",
+  "kernel": "7.0.0-38-generic",
+  "clip": "data/courtyard.mp4 (real footage, 768x576, 10 fps), passes: 3",
+  "cpus_used": "2,3",
+  "hogs": 0,
+  "onnx_threads": 2,
+  "frames_analysed": 1200,
+  "frames_occupied_while_driver_said_run": 0,
+  "entry_stops": 12,
+  "frame_to_decision_ms": {
+    "n": 12,
+    "min": 63.3,
+    "median": 74.099,
+    "p90": 96.227,
+    "max": 109.352
+  },
+  "decision_to_line_ms": {
+    "n": 12,
+    "min": 0.02,
+    "median": 0.033,
+    "p90": 0.04,
+    "max": 0.04
+  },
+  "frame_to_line_ms": {
+    "n": 12,
+    "min": 63.339,
+    "median": 74.138,
+    "p90": 96.256,
+    "max": 109.384
+  },
+  "inference_ms_all_frames": {
+    "n": 1200,
+    "min": 46.17,
+    "median": 52.98,
+    "p90": 64.16,
+    "max": 122.63
+  },
+  "frame_interval_ms": {
+    "n": 1197,
+    "min": 100.0,
+    "median": 100.0,
+    "p90": 100.0,
+    "max": 100.0
+  },
+  "note": "line times come from polling the GPIO bank every 2 ms; the timestamp itself is written by estopd right after the write, so polling does not add to it"
+}

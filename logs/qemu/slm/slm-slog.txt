@@ -1,0 +1,9 @@
+Nov 13 23:37:14.584                    slm.1826852                 high*     0  slm: Component 'guardline-zonewatch' (pid 1855525) terminated by uncaught signal 9
+Nov 13 23:37:19.226                    slm.1826852                 high      0  slm: Component 'guardline-estopd' (pid 1835047) terminated by uncaught signal 9
+Nov 13 23:37:23.317                    slm.1826852                 high      0  slm: Component 'guardline-panel' (pid 1855528) terminated by uncaught signal 9
+Nov 13 23:37:28.384                    slm.1826852                 high      0  slm: Component 'guardline-zonewatch' (pid 2420773) terminated by uncaught signal 9
+Nov 13 23:37:34.117                    slm.1826852                 high      0  slm: Component 'guardline-estopd' (pid 2826275) terminated by uncaught signal 9
+Nov 13 23:37:39.168                    slm.1826852                 high      0  slm: Component 'guardline-panel' (pid 3629095) terminated by uncaught signal 9
+Nov 13 23:37:46.217                    slm.1826852                 high      0  slm: Component 'guardline-zonewatch' (pid 4411433) terminated by uncaught signal 9
+Nov 13 23:38:39.237                    slm.1826852                 high      0  slm: Component 'guardline-estopd' (pid 4968485) terminated by uncaught signal 9
+Nov 13 23:39:14.276                    slm.1826852                 high      0  slm: Component 'guardline-panel' (pid 6574115) terminated by uncaught signal 9

@@ -1,0 +1,37 @@
+{
+  "label": "load-8-hogs-on-2-cpus",
+  "date": "2026-11-05T17:38:54Z",
+  "platform": "Linux host adapter (estopd_host + plantsim + zonewatch), NOT QNX",
+  "kernel": "7.0.0-38-generic",
+  "clip": "data/courtyard.mp4 (real footage, 768x576, 10 fps), passes: 3",
+  "cpus_used": "2,3",
+  "hogs": 8,
+  "onnx_threads": 2,
+  "frames_analysed": 1200,
+  "frames_occupied_while_driver_said_run": 0,
+  "entry_stops": 0,
+  "frame_to_decision_ms": {
+    "n": 0
+  },
+  "decision_to_line_ms": {
+    "n": 0
+  },
+  "frame_to_line_ms": {
+    "n": 0
+  },
+  "inference_ms_all_frames": {
+    "n": 1200,
+    "min": 206.49,
+    "median": 357.48,
+    "p90": 432.0,
+    "max": 747.21
+  },
+  "frame_interval_ms": {
+    "n": 1197,
+    "min": 253.972,
+    "median": 431.434,
+    "p90": 526.368,
+    "max": 862.886
+  },
+  "note": "line times come from polling the GPIO bank every 2 ms; the timestamp itself is written by estopd right after the write, so polling does not add to it"
+}

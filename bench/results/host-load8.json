@@ -1,0 +1,41 @@
+{
+  "label": "load-8-hogs-on-2-cpus",
+  "date": "2026-11-05T17:27:08Z",
+  "platform": "Linux host adapter (estopd_host + plantsim), NOT QNX",
+  "kernel": "Linux 7.0.0-38-generic",
+  "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+  "cpus_used": "2,3",
+  "hogs": 8,
+  "scheduling": "SCHED_OTHER (no real-time priority available to this user)",
+  "heartbeat_ms": 200,
+  "camera_period_ms": 83,
+  "watchdog": "10 ms tick, 50 ms monostable hold",
+  "plant_model_cpu": "4",
+  "duration_s": 160.8,
+  "results": {
+    "person": {
+      "measures": "occupied permit sent -> coil line written LOW",
+      "to_coil_line_ms": {"n": 200, "min": 0.004, "median": 0.020, "mean": 0.020, "p90": 0.028, "p99": 0.041, "max": 0.052},
+      "to_relays_released_ms": {"n": 200, "min": 0.022, "median": 0.121, "mean": 0.133, "p90": 0.219, "p99": 0.273, "max": 0.296}
+    },
+    "heartbeat": {
+      "measures": "heartbeat deadline (last permit + 200 ms) -> coil line LOW; this is the overshoot past the deadline",
+      "to_coil_line_ms": {"n": 100, "min": 0.004, "median": 0.008, "mean": 0.009, "p90": 0.012, "p99": 0.055, "max": 0.065},
+      "to_relays_released_ms": {"n": 100, "min": 0.010, "median": 0.139, "mean": 0.158, "p90": 0.232, "p99": 0.494, "max": 1.957}
+    },
+    "vkill": {
+      "measures": "SIGKILL of the vision process -> coil line LOW (closed descriptor, not the deadline)",
+      "to_coil_line_ms": {"n": 100, "min": 0.077, "median": 0.149, "mean": 0.178, "p90": 0.251, "p99": 0.326, "max": 1.946},
+      "to_relays_released_ms": {"n": 100, "min": 0.113, "median": 0.309, "mean": 0.312, "p90": 0.399, "p99": 0.504, "max": 2.190}
+    },
+    "estop": {
+      "measures": "e-stop contacts open + edge interrupt -> coil line LOW",
+      "to_coil_line_ms": {"n": 200, "min": 0.008, "median": 0.034, "mean": 0.034, "p90": 0.052, "p99": 0.074, "max": 0.079},
+      "to_relays_released_ms": {"n": 200, "min": 0.021, "median": 0.178, "mean": 0.167, "p90": 0.253, "p99": 0.295, "max": 0.318}
+    },
+    "dkill": {
+      "measures": "SIGKILL of estopd -> relays released by the watchdog monostable (no coil write happens)",
+      "to_relays_released_ms": {"n": 50, "min": 38.755, "median": 44.898, "mean": 44.577, "p90": 47.909, "p99": 49.978, "max": 49.978}
+    }
+  }
+}

@@ -1,0 +1,25 @@
+watcher pid 
+active    none
+vision    zonewatch pid 73826344, last permit 78 ms ago, 0 in zone
+== before kill
+      1   5  20r RECEIVE        SensorResMgr        
+      1   1  25r SIGWAITINFO    SensorService       
+      1   2  25r RECEIVE        SensorResMgr        
+      1   3  25r CONDVAR        viewfinder_writer   
+      1   4  25r RECEIVE        SensorResMgr        
+      1   6  25r CONDVAR        ScreenPoster        
+      1   7  25r CONDVAR        decodeStatus        
+      1   8  25r CONDVAR        mp4_reader39        
+      1   9  25r CONDVAR        ue39@EncodedVideoOut
+      1  10  25r CONDVAR        IspPreview          
+== after kill+restart (8 x 0.2s)
+      1   5  20r RECEIVE        SensorResMgr        
+      1   1  25r SIGWAITINFO    SensorService       
+      1   2  25r RECEIVE        SensorResMgr        
+      1   3  25r CONDVAR        viewfinder_writer   
+      1   4  25r RECEIVE        SensorResMgr        
+      1   6  25r CONDVAR        ScreenPoster        
+      1   7  25r CONDVAR        decodeStatus        
+      1   8  25r REPLY          mp4_reader40        
+      1   9  25r CONDVAR        ue40@EncodedVideoOut
+      1  10  25r CONDVAR        IspPreview          

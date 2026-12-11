@@ -1,0 +1,46 @@
+== Fri Dec 11 09:44:17 AM UTC 2026 where the policy comes from
+-- host: IFS built by tools/qemu/make_ifs_P20.sh with the policy from tools/qemu/make_qsti_secpol.sh (no -m)
+host cksum of the compiled policy: 1900281088 5744
+IFS listing:  1dbf000     6000     ---- proc/boot/libsecpol.so.1
+IFS listing:  258cd08     1670     ---- proc/boot/secpol.bin
+IFS listing:  1e68000     6000     ---- proc/boot/secpolpush
+-- serial console of this boot (line numbers show the order):
+12:---> Loading guardline security policy
+22:slm: [COMMAND] startup 'all'
+47:slm: [START] Component 'slog2'
+-- target
+target cksum of /proc/boot/secpol.bin: 1900281088 5744
+-r--r--r--  1 root root 5744 2026-12-11 09:41 /proc/boot/secpol.bin
+-- root tries to push a policy over it:
+secpolpush: failed to push policy: File exists
+secpolpush: failsecpolpush rc=1
+ed to push policy
+policy files under /usr/share/guardline: 2
+-- process types ("-" = procnto and slm-init, started before the push):
+      2 -
+      1 estopd_run_t
+      1 gpiosim_t
+      1 guardpanel_t
+      5 qsti_svc_t
+     27 qsti_t
+      1 sensorwatch_t
+      1 slm_t
+      1 zonewatch_t
+-- guardline components: type, uid, gid
+gpiosim      gpiosim_t      uid 0 gid 0
+estopd       estopd_run_t   uid 1051 gid 1050
+zonewatch    zonewatch_t    uid 1050 gid 521
+guardpanel   guardpanel_t   uid 1050 gid 36
+sensorwatch  sensorwatch_t  uid 0 gid 0
+-- /tmp/guardline-boot.log (secpol-start.sh, run by the boot hook):
+policy in force (pushed by the IFS)
+state     STOPPED power-up
+-- qnxuser:
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser),36(screen),521(sensor)
+FIFO 21 rc=1
+on: Operation not permitted (true)
+sudo: a password is required
+sudo rc=1
+cat: /etc/shadow: Permission denied
+shadow rc=1
+-- (the 2 above are secpol-start.sh and slm-guardline-qemu-secpol.xml) compiled policy on disk: ls: /usr/share/guardline/secpol-qsti.bin: No such file or directory ls: /data/secpol*.bin: No such file or directory 

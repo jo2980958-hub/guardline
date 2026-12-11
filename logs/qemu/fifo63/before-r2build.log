@@ -1,0 +1,14 @@
+# 2026-11-14T18:33:36Z label=before-r2build trials=2 spinners=4 seconds=2 host_load=16.52 16.77 13.03
+trial 1 uid=1000 stop_ms=2000 relays=released relays released changed_ns 123468981057 off_reason watchdog state FAULT relay-feedback since 0.2 s first-out relay-feedback 
+trial 2 uid=1000 stop_ms=2000 relays=released relays released changed_ns 126375381563 off_reason watchdog state FAULT relay-feedback since 0.4 s first-out relay-feedback 
+# 2026-11-14T18:33:47Z label=before-r2build trials=10 spinners=4 seconds=2 host_load=18.05 17.06 13.18
+trial 1 uid=1000 stop_ms=452 relays=released relays released changed_ns 168496052775 off_reason coil state STOPPED heartbeat-late since 5.4 s first-out heartbeat-late 
+trial 2 uid=1000 stop_ms=317 relays=released relays released changed_ns 175368035020 off_reason coil state STOPPED heartbeat-late since 6.5 s first-out heartbeat-late 
+trial 3 uid=1000 stop_ms=303 relays=released relays released changed_ns 191187315692 off_reason coil state STOPPED zone-occupied since 4.0 s first-out zone-occupied 
+trial 4 uid=1000 stop_ms=1100 relays=released relays released changed_ns 197052056895 off_reason coil state STOPPED heartbeat-late since 4.3 s first-out heartbeat-late 
+trial 5 uid=1000 stop_ms=1930 relays=released relays released changed_ns 204852039401 off_reason coil state STOPPED heartbeat-late since 2.3 s first-out heartbeat-late 
+trial 6 uid=1000 stop_ms=2000 relays=released relays released changed_ns 209999558592 off_reason watchdog state FAULT relay-feedback since 1.3 s first-out relay-feedback 
+trial 7 uid=1000 stop_ms=3329 relays=released relays released changed_ns 215588049820 off_reason coil state STOPPED zone-occupied since 1.1 s first-out zone-occupied 
+trial 8 uid=1000 stop_ms=973 relays=released relays released changed_ns 220583059268 off_reason coil state STOPPED heartbeat-late since 3.7 s first-out heartbeat-late 
+trial 9 uid=1000 stop_ms=NA relays=released relays released changed_ns 231148466092 off_reason coil state STOPPED zone-occupied since 6.3 s first-out zone-occupied 
+trial 10 uid=1000 stop_ms=241 relays=released relays released changed_ns 241588077986 off_reason coil state STOPPED heartbeat-late since 4.1 s first-out heartbeat-late 

@@ -1,0 +1,35 @@
+== CPU:X86_64 Release:8.0.0  FreeMem:424MB/1023MB BootTime:Nov 15 19:31:33 UTC 2026
+lrwxrwxrwx  1 root root 36 2026-11-15 19:31 /proc/boot/secpol.bin -> /usr/share/guardline/secpol-qsti.bin
+  409632 usr/bin/estopd                                                                    3
+ 1142817 usr/bin/zonewatch                                                                 4
+== before reopen
+tid thread name          prio
+  1 SensorService         25r
+  2 SensorResMgr          10r
+  3 viewfinder_writer     25r
+  4 SensorResMgr          25r
+  5 SensorResMgr          20r
+  6 ScreenPoster          30r
+  7 decodeStatus          21r
+  8 mp4_reader1           25r
+  9 eue1@EncodedVideoOut  25r
+ 10 IspPreview            29r
+== zonewatch SIGKILL +1 s
+tid thread name          prio
+  1 SensorService         25r
+  2 SensorResMgr          10r
+  3 viewfinder_writer     25r
+  4 SensorResMgr          25r
+  5 SensorResMgr          10r
+== +3 s
+tid thread name          prio
+  1 SensorService         25r
+  2 SensorResMgr          10r
+  3 viewfinder_writer     25r
+  4 SensorResMgr          25r
+  5 SensorResMgr          20r
+  6 ScreenPoster          30r
+  7 decodeStatus          21r
+  8 mp4_reader2           25r
+  9 eue2@EncodedVideoOut  25r
+ 10 IspPreview            29r

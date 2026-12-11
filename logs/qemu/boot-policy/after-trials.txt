@@ -1,0 +1,8 @@
+== Fri Dec 11 09:46:27 UTC 2026 after the trials (4 estopd restarts by SLM): estopd uid/gid and type
+45981736       1051       1050
+45981736 estopd_run_t     usr/bin/estopd                                                                   
+== root of the image (qsti_t) writes reset to /dev/estop:
+bash: line 1: echo: write error: Permission denied
+rc=1
+== the same reset from a process in guardpanel_t, uid 1050:
+rc=0

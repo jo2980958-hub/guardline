@@ -1,0 +1,3 @@
+ok   gpiosim checks read/write access on /dev/gpio/msg (as rpi_gpio does)
+ok   gpiosim reads come from a per-open snapshot taken at offset 0
+ok   secpolcompile accepts the policy: ok

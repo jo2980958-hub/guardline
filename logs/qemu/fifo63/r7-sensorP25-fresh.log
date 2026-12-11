@@ -1,0 +1,6 @@
+# 2026-11-15T15:54:29Z label=r7-sensorP25-fresh trials=5 spinners=4 seconds=2 host_load=9.50 8.52 9.58
+trial 1 uid=1000 stop_after_last_ms=1711 stop_after_first_ms=1732 start_spread_ms=20 spinners: relays=released relays released changed_ns 79887053777 off_reason coil state STOPPED zone-occupied since 0.4 s first-out zone-occupied 
+trial 2 uid=1000 stop_after_last_ms=514 stop_after_first_ms=514 start_spread_ms=0 spinners: relays=released relays released changed_ns 88180511071 off_reason coil state STOPPED zone-occupied since 1.6 s first-out zone-occupied 
+trial 3 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=48 spinners: relays=energised relays energised changed_ns 91850040884 off_reason coil state RUN power-permitted since 2.7 s first-out none 
+trial 4 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=6 spinners: relays=energised relays energised changed_ns 97440049644 off_reason coil state RUN power-permitted since 2.6 s first-out none 
+trial 5 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=0 spinners: relays=energised relays energised changed_ns 97440049644 off_reason coil state RUN power-permitted since 5.3 s first-out none 

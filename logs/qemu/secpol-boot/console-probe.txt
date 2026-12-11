@@ -1,0 +1,14 @@
+
+# 
+pidin -p 1 arg
+ksh: cannot fork - try again, errno 1 (Operation not permitted)
+# 
+on -u 1000:1000 -p 63f /proc/boot/pidin -p 1 info
+ksh: cannot fork - try again, errno 1 (Operation not permitted)
+# 
+on -u 1000:1000 -T default -p 63f /proc/boot/pidin -p 1 info
+ksh: cannot fork - try again, errno 1 (Operation not permitted)
+# 
+on -u 1000:1000 -T default -p 20f /proc/boot/pidin -p 1 info
+ksh: cannot fork - try again, errno 1 (Operation not permitted)
+# 

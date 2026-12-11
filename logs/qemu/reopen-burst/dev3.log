@@ -1,0 +1,4 @@
+# 2026-12-10T10:50:17Z label=dev3 trials=2 spinners=4 seconds=8 host_load=17.99 15.77 14.26
+trial 1 FAIL uid=1000 spinners: 4 prio=19  new_zonewatch 12066861 reset_at=10700ms stops_after_reset=0 raised_in_burst=0 raised=[] states=[100ms STOPPED zone-occupied / zone-occupied;10700ms RUN power-permitted / none;]
+trial 2 FAIL uid=1000 spinners: 4 prio=19  new_zonewatch 15962157 reset_at=10600ms stops_after_reset=0 raised_in_burst=0 raised=[] states=[100ms STOPPED vision-closed / vision-closed;10600ms RUN power-permitted / none;]
+summary 0/2 pass

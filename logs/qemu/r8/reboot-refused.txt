@@ -1,0 +1,17 @@
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser),36(screen),521(sensor)
+$ sudo -n -l
+sudo: a password is required
+exit=1
+$ sudo -n /usr/bin/shutdown -S reboot
+sudo: a password is required
+exit=1
+$ sudo -n /usr/bin/shutdown -S system
+sudo: a password is required
+exit=1
+$ sudo -n true
+sudo: a password is required
+exit=1
+$ shutdown -S reboot
+Error:  Unable to lock process address space.
+exit=1
+CPU:X86_64 Release:8.0.0  FreeMem:614MB/1023MB BootTime:Nov 15 16:19:52 UTC 2026

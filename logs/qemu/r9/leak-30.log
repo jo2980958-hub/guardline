@@ -1,0 +1,102 @@
+== 18:58:55 before
+CPU:X86_64 Release:8.0.0  FreeMem:1420MB/2047MB 
+screen threads 93 data 56M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 264 data 89M
+state     STOPPED power-up
+vision    zonewatch pid 3252264, last permit 41 ms ago, 0 in zone
+permits   ok 812, rejected 0
+kill 1 old  3252264 new  4616232 wait 2100ms
+kill 2 old  4616232 new  5681193 wait 2900ms
+kill 3 old  5681193 new  6987816 wait 3800ms
+kill 4 old  6987816 new  8613928 wait 4600ms
+kill 5 old  8613928 new 10436650 wait 5500ms
+== 18:59:18 after 5 kills
+CPU:X86_64 Release:8.0.0  FreeMem:1419MB/2047MB 
+screen threads 93 data 56M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 253 data 72M
+state     STOPPED power-up
+vision    zonewatch pid 10436650, last permit 25 ms ago, 1 in zone
+permits   ok 822, rejected 0
+kill 6 old 10436650 new 12709928 wait 6400ms
+kill 7 old 12709928 new 15122472 wait 7200ms
+kill 8 old 15122472 new 17784872 wait 8100ms
+kill 9 old 17784872 new 19378216 wait 4700ms
+kill 10 old 19378216 new 21262379 wait 5500ms
+== 18:59:56 after 10 kills
+CPU:X86_64 Release:8.0.0  FreeMem:1420MB/2047MB 
+screen threads 93 data 56M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 253 data 72M
+state     STOPPED power-up
+vision    zonewatch pid 21262379, last permit 39 ms ago, 1 in zone
+permits   ok 833, rejected 0
+kill 11 old 21262379 new 23519272 wait 6400ms
+kill 12 old 23519272 new 25935912 wait 7200ms
+kill 13 old 25935912 new 27529256 wait 4600ms
+kill 14 old 27529256 new 29372456 wait 5500ms
+kill 15 old 29372456 new 31502376 wait 6300ms
+== 19:00:31 after 15 kills
+CPU:X86_64 Release:8.0.0  FreeMem:1417MB/2047MB 
+screen threads 97 data 56M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 254 data 71M
+state     STOPPED power-up
+vision    zonewatch pid 31502376, last permit 63 ms ago, 1 in zone
+permits   ok 842, rejected 0
+kill 16 old 31502376 new 34041896 wait 7300ms
+kill 17 old 34041896 new 36708392 wait 8100ms
+kill 18 old 36708392 new 38334504 wait 4700ms
+kill 19 old 38334504 new 40181800 wait 5500ms
+kill 20 old 40181800 new 42336296 wait 6400ms
+== 19:01:09 after 20 kills
+CPU:X86_64 Release:8.0.0  FreeMem:1417MB/2047MB 
+screen threads 97 data 56M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 254 data 74M
+state     STOPPED power-up
+vision    zonewatch pid 42336296, last permit 57 ms ago, 1 in zone
+permits   ok 853, rejected 0
+kill 21 old 42336296 new 44851240 wait 7200ms
+kill 22 old 44851240 new 46465064 wait 4700ms
+kill 23 old 46465064 new 48349224 wait 5500ms
+kill 24 old 48349224 new 50561064 wait 6400ms
+kill 25 old 50561064 new 52977704 wait 7200ms
+== 19:01:46 after 25 kills
+CPU:X86_64 Release:8.0.0  FreeMem:1416MB/2047MB 
+screen threads 97 data 56M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 254 data 72M
+state     STOPPED power-up
+vision    zonewatch pid 52977704, last permit 15 ms ago, 1 in zone
+permits   ok 863, rejected 0
+kill 26 old 52977704 new 54702120 wait 4600ms
+kill 27 old 54702120 new 56545320 wait 5500ms
+kill 28 old 56545320 new 58675240 wait 6400ms
+kill 29 old 58675240 new 61091880 wait 7200ms
+kill 30 old 61091880 new 62685224 wait 4600ms
+== 19:02:20 after 30 kills
+CPU:X86_64 Release:8.0.0  FreeMem:1416MB/2047MB 
+screen threads 97 data 56M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 253 data 72M
+state     STOPPED power-up
+vision    zonewatch pid 62685224, last permit 10 ms ago, 1 in zone
+permits   ok 873, rejected 0
+== 19:02:25 end (+5 s)
+CPU:X86_64 Release:8.0.0  FreeMem:1415MB/2047MB 
+screen threads 97 data 56M
+sensor threads 147 data 23M
+slm threads 47 data 344K
+zonewatch threads 263 data 89M
+state     STOPPED power-up
+vision    zonewatch pid 62685224, last permit 11 ms ago, 0 in zone
+permits   ok 925, rejected 0

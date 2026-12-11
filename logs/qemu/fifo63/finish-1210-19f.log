@@ -1,0 +1,5 @@
+# 2026-12-10T05:58:05Z label=finish-1210-19f trials=4 spinners=4 seconds=2 host_load=16.75 18.92 13.25
+trial 1 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=555 spinners: 4 prio=19  relays=released relays released changed_ns 984641209794 off_reason coil state STOPPED zone-occupied since 2.9 s first-out zone-occupied 
+trial 2 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=1074 spinners: 4 prio=19  relays=released relays released changed_ns 988939108483 off_reason coil state STOPPED heartbeat-late since 2.6 s first-out heartbeat-late 
+trial 3 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=64 spinners: 4 prio=19  relays=released relays released changed_ns 1000113494346 off_reason coil state STOPPED zone-occupied since 2.4 s first-out zone-occupied 
+trial 4 uid=1000 stop_after_last_ms=1014 stop_after_first_ms=1297 start_spread_ms=283 spinners: 4 prio=19  relays=released relays released changed_ns 1005531129378 off_reason coil state STOPPED heartbeat-late since 1.2 s first-out heartbeat-late 

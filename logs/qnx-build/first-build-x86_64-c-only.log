@@ -1,0 +1,131 @@
+[  3%] Building C object CMakeFiles/glcore.dir/core/gl_core.c.o
+[  6%] Building CXX object CMakeFiles/glvision.dir/vision/vision.cpp.o
+[  9%] Building C object CMakeFiles/glcore.dir/core/gl_config.c.o
+[ 12%] Building C object CMakeFiles/glcore.dir/core/gl_requests.c.o
+[ 16%] Building C object CMakeFiles/glcore.dir/core/gl_text.c.o
+[ 19%] Linking C static library libglcore.a
+[ 19%] Built target glcore
+[ 22%] Building C object CMakeFiles/test_core.dir/tests/test_core.c.o
+[ 25%] Linking C executable test_core
+[ 25%] Built target test_core
+[ 29%] Building C object CMakeFiles/test_core_inputs.dir/tests/test_core_inputs.c.o
+[ 32%] Linking C executable test_core_inputs
+[ 32%] Built target test_core_inputs
+[ 35%] Building C object CMakeFiles/gldriver.dir/driver/gl_driver.c.o
+[ 38%] Building C object CMakeFiles/gldriver.dir/driver/gl_pins.c.o
+[ 41%] Linking C static library libgldriver.a
+[ 41%] Built target gldriver
+[ 45%] Building C object CMakeFiles/glclient.dir/client/gl_client_qnx.c.o
+[ 48%] Building C object CMakeFiles/glclient.dir/client/gl_client_common.c.o
+[ 51%] Building C object CMakeFiles/glclient.dir/client/gl_channel.c.o
+[ 54%] Linking C static library libglclient.a
+[ 54%] Built target glclient
+[ 58%] Building C object CMakeFiles/estopd.dir/driver/qnx/estopd.c.o
+guardline/driver/qnx/estopd.c:130:1: warning: missing initializer for field 'attr_lock' of 'iofunc_funcs_t' {aka 'struct _iofunc_funcs'} [-Wmissing-field-initializers]
+  130 | static iofunc_funcs_t ocb_funcs = {_IOFUNC_NFUNCS, ocb_calloc, ocb_free};
+      | ^~~~~~
+In file included from guardline/driver/qnx/estopd_priv.h:11,
+                 from guardline/driver/qnx/estopd.c:39:
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:297:59: note: 'attr_lock' declared here
+  297 |         int                                             (*attr_lock)(IOFUNC_ATTR_T *attr);
+      |                                                           ^~~~~~~~~
+guardline/driver/qnx/estopd.c: In function 'io_close_ocb':
+guardline/driver/qnx/estopd.c:145:52: warning: passing argument 3 of 'iofunc_close_ocb_default' from incompatible pointer type [-Wincompatible-pointer-types]
+  145 |     return iofunc_close_ocb_default(ctp, reserved, ocb);
+      |                                                    ^~~
+      |                                                    |
+      |                                                    struct estop_ocb *
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:473:94: note: expected 'iofunc_ocb_t *' {aka 'struct _iofunc_ocb *'} but argument is of type 'struct estop_ocb *'
+  473 | extern int iofunc_close_ocb_default(resmgr_context_t *__ctp, void *__reserved, iofunc_ocb_t *__ocb);
+      |                                                                                ~~~~~~~~~~~~~~^~~~~
+[ 61%] Building C object CMakeFiles/estopd.dir/driver/qnx/estopd_io.c.o
+guardline/driver/qnx/estopd_io.c: In function 'estopd_io_read':
+guardline/driver/qnx/estopd_io.c:21:43: warning: passing argument 3 of 'iofunc_read_verify' from incompatible pointer type [-Wincompatible-pointer-types]
+   21 |     int st = iofunc_read_verify(ctp, msg, ocb, NULL);
+      |                                           ^~~
+      |                                           |
+      |                                           struct estop_ocb *
+In file included from guardline/driver/qnx/estopd_priv.h:11,
+                 from guardline/driver/qnx/estopd_io.c:7:
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:529:88: note: expected 'iofunc_ocb_t *' {aka 'struct _iofunc_ocb *'} but argument is of type 'struct estop_ocb *'
+  529 | extern int iofunc_read_verify(resmgr_context_t *__ctp, io_read_t *__msg, iofunc_ocb_t *__ocb, int *__nonblock);
+      |                                                                          ~~~~~~~~~~~~~~^~~~~
+guardline/driver/qnx/estopd_io.c: In function 'estopd_io_write':
+guardline/driver/qnx/estopd_io.c:46:44: warning: passing argument 3 of 'iofunc_write_verify' from incompatible pointer type [-Wincompatible-pointer-types]
+   46 |     int st = iofunc_write_verify(ctp, msg, ocb, NULL);
+      |                                            ^~~
+      |                                            |
+      |                                            struct estop_ocb *
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:532:90: note: expected 'iofunc_ocb_t *' {aka 'struct _iofunc_ocb *'} but argument is of type 'struct estop_ocb *'
+  532 | extern int iofunc_write_verify(resmgr_context_t *__ctp, io_write_t *__msg, iofunc_ocb_t *__ocb, int *__nonblock);
+      |                                                                            ~~~~~~~~~~~~~~^~~~~
+guardline/driver/qnx/estopd_io.c: In function 'estopd_io_devctl':
+guardline/driver/qnx/estopd_io.c:92:46: warning: passing argument 3 of 'iofunc_devctl_default' from incompatible pointer type [-Wincompatible-pointer-types]
+   92 |     int st = iofunc_devctl_default(ctp, msg, ocb);
+      |                                              ^~~
+      |                                              |
+      |                                              struct estop_ocb *
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:474:93: note: expected 'iofunc_ocb_t *' {aka 'struct _iofunc_ocb *'} but argument is of type 'struct estop_ocb *'
+  474 | extern int iofunc_devctl_default(resmgr_context_t *__ctp, io_devctl_t *__msg, iofunc_ocb_t *__ocb);
+      |                                                                               ~~~~~~~~~~~~~~^~~~~
+[ 64%] Building C object CMakeFiles/estopd.dir/driver/qnx/estopd_setup.c.o
+guardline/driver/qnx/estopd_setup.c: In function 'estopd_drop_privileges':
+guardline/driver/qnx/estopd_setup.c:72:17: error: implicit declaration of function 'set_ids_from_arg' [-Werror=implicit-function-declaration]
+   72 |     if (user && set_ids_from_arg(user) == -1)
+      |                 ^~~~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+gmake[2]: *** [CMakeFiles/estopd.dir/build.make:107: CMakeFiles/estopd.dir/driver/qnx/estopd_setup.c.o] Error 1
+[ 67%] Building C object CMakeFiles/estopd.dir/driver/qnx/hw_rpigpio.c.o
+[ 70%] Building C object CMakeFiles/estopd.dir/driver/qnx/inputs.c.o
+gmake[2]: Target 'CMakeFiles/estopd.dir/build' not remade because of errors.
+gmake[1]: *** [CMakeFiles/Makefile2:275: CMakeFiles/estopd.dir/all] Error 2
+[ 74%] Building C object CMakeFiles/gpiosim.dir/gpiosim/gpiosim.c.o
+guardline/gpiosim/gpiosim.c: In function 'io_read':
+guardline/gpiosim/gpiosim.c:209:43: warning: passing argument 3 of 'iofunc_read_verify' from incompatible pointer type [-Wincompatible-pointer-types]
+  209 |     int st = iofunc_read_verify(ctp, msg, ocb, NULL);
+      |                                           ^~~
+      |                                           |
+      |                                           struct sim_ocb *
+In file included from guardline/gpiosim/gpiosim.c:32:
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:529:88: note: expected 'iofunc_ocb_t *' {aka 'struct _iofunc_ocb *'} but argument is of type 'struct sim_ocb *'
+  529 | extern int iofunc_read_verify(resmgr_context_t *__ctp, io_read_t *__msg, iofunc_ocb_t *__ocb, int *__nonblock);
+      |                                                                          ~~~~~~~~~~~~~~^~~~~
+guardline/gpiosim/gpiosim.c: In function 'io_write':
+guardline/gpiosim/gpiosim.c:240:44: warning: passing argument 3 of 'iofunc_write_verify' from incompatible pointer type [-Wincompatible-pointer-types]
+  240 |     int st = iofunc_write_verify(ctp, msg, ocb, NULL);
+      |                                            ^~~
+      |                                            |
+      |                                            struct sim_ocb *
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:532:90: note: expected 'iofunc_ocb_t *' {aka 'struct _iofunc_ocb *'} but argument is of type 'struct sim_ocb *'
+  532 | extern int iofunc_write_verify(resmgr_context_t *__ctp, io_write_t *__msg, iofunc_ocb_t *__ocb, int *__nonblock);
+      |                                                                            ~~~~~~~~~~~~~~^~~~~
+guardline/gpiosim/gpiosim.c: In function 'io_close_ocb':
+guardline/gpiosim/gpiosim.c:264:52: warning: passing argument 3 of 'iofunc_close_ocb_default' from incompatible pointer type [-Wincompatible-pointer-types]
+  264 |     return iofunc_close_ocb_default(ctp, reserved, ocb);
+      |                                                    ^~~
+      |                                                    |
+      |                                                    struct sim_ocb *
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:473:94: note: expected 'iofunc_ocb_t *' {aka 'struct _iofunc_ocb *'} but argument is of type 'struct sim_ocb *'
+  473 | extern int iofunc_close_ocb_default(resmgr_context_t *__ctp, void *__reserved, iofunc_ocb_t *__ocb);
+      |                                                                                ~~~~~~~~~~~~~~^~~~~
+guardline/gpiosim/gpiosim.c: At top level:
+guardline/gpiosim/gpiosim.c:278:1: warning: missing initializer for field 'attr_lock' of 'iofunc_funcs_t' {aka 'struct _iofunc_funcs'} [-Wmissing-field-initializers]
+  278 | static iofunc_funcs_t ocb_funcs = {_IOFUNC_NFUNCS, ocb_calloc, ocb_free};
+      | ^~~~~~
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:297:59: note: 'attr_lock' declared here
+  297 |         int                                             (*attr_lock)(IOFUNC_ATTR_T *attr);
+      |                                                           ^~~~~~~~~
+[ 77%] Linking C executable gpiosim
+[ 77%] Built target gpiosim
+[ 80%] Building C object CMakeFiles/estopctl.dir/tools/estopctl.c.o
+[ 83%] Linking C executable estopctl
+[ 83%] Built target estopctl
+[ 87%] Linking CXX static library libglvision.a
+[ 87%] Built target glvision
+[ 90%] Building CXX object CMakeFiles/test_vision.dir/vision/source_ffmpeg.cpp.o
+[ 93%] Building CXX object CMakeFiles/test_vision.dir/tests/test_vision.cpp.o
+[ 96%] Linking CXX executable test_vision
+[ 96%] Built target test_vision
+gmake[1]: Target 'all' not remade because of errors.
+gmake: *** [Makefile:101: all] Error 2
+gmake: Target 'default_target' not remade because of errors.

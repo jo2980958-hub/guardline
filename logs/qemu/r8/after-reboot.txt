@@ -1,0 +1,39 @@
+CPU:X86_64 Release:8.0.0  FreeMem:441MB/1023MB BootTime:Nov 15 16:21:19 UTC 2026
+crw-rw----  1 1050 1050 0,   1 2026-11-15 16:21 /dev/estop
+lrwxrwxrwx  1 root root     36 2026-11-15 16:21 /proc/boot/secpol.bin -> /usr/share/guardline/secpol-qsti.bin
+state     STOPPED power-up
+since     26.0 s
+first-out power-up
+active    none
+reset     ready
+outputs   power off, stop-request on
+inputs    estop-a ok, estop-b ok, door closed, reset up, relays released
+vision    zonewatch pid 462879, last permit 89 ms ago, 0 in zone
+permits   ok 249, rejected 0
+stops     0
+     pid name               nT prio
+  462879 zonewatch           4  20r
+  462879 zonewatch           4  20r
+  462879 zonewatch           4  20r
+  462879 zonewatch           4  20r
+   16386 slm                 3
+  417811 slm                 2
+  430109 gpiosim             1
+  430110 estopd              3
+  462879 zonewatch           4
+  462880 guardpanel          2
+policy pushed
+state     STOPPED power-up
+since     0.0 s
+first-out power-up
+active    no-vision
+reset     blocked
+outputs   power off, stop-request on
+inputs    estop-a ok, estop-b ok, door closed, reset up, relays released
+vision    none
+permits   ok 0, rejected 0
+stops     0
+ 1 25r 2 20r 3 25r 4 25r 5 10r 6 30r 7 21r 8 26r 9 26r 10 29r 
+bash: line 1: showmem: command not found
+             **zero ELF**                  @486de37000 (       0)            4096
+             **zero ELF**                  @5ae10d2000 (       0)             16K

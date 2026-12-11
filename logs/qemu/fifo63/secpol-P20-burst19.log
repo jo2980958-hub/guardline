@@ -1,0 +1,7 @@
+# 2026-11-15T15:20:46Z label=secpol-P20-burst19 trials=6 spinners=4 seconds=2 host_load=18.80 15.08 11.56
+trial 1 uid=1000 stop_after_last_ms=195 stop_after_first_ms=196 start_spread_ms=0 spinners: 4 prio=19  relays=released relays released changed_ns 842928934193 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 
+trial 2 uid=1000 stop_after_last_ms=181 stop_after_first_ms=181 start_spread_ms=0 spinners: 4 prio=19  relays=released relays released changed_ns 845716917462 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 
+trial 3 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=71 spinners: 4 prio=19  relays=released relays released changed_ns 854952184632 off_reason coil state STOPPED zone-occupied since 2.4 s first-out zone-occupied 
+trial 4 uid=1000 stop_after_last_ms=199 stop_after_first_ms=291 start_spread_ms=91 spinners: 4 prio=19  relays=released relays released changed_ns 859428925434 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 
+trial 5 uid=1000 stop_after_last_ms=199 stop_after_first_ms=245 start_spread_ms=46 spinners: 4 prio=19  relays=released relays released changed_ns 865374905524 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 
+trial 6 uid=1000 stop_after_last_ms=200 stop_after_first_ms=269 start_spread_ms=68 spinners: 4 prio=19  relays=released relays released changed_ns 869219908324 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 

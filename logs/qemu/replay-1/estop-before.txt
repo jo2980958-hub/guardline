@@ -1,0 +1,10 @@
+state     STOPPED power-up
+since     80.6 s
+first-out power-up
+active    no-vision
+reset     blocked
+outputs   power off, stop-request on
+inputs    estop-a ok, estop-b ok, door closed, reset up, relays released
+vision    none
+permits   ok 494, rejected 0
+stops     0

@@ -1,0 +1,1 @@
+qnx: frames 1200, occupied 420, entries while running 11 at [175, 247, 330, 396, 573, 644, 792, 951, 1015, 1096, 1164], stops 11, back to RUN 12, violations 0, inference median 81.41 ms

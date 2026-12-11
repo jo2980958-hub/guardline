@@ -1,0 +1,6 @@
+passes 3 hogs 8 ncpu 4
+CPU:X86_64 Release:8.0.0  FreeMem:1569MB/2047MB BootTime:Nov 13 23:34:13 UTC 2026
+Processes: 39, Threads: 220
+Processor1: 656046 Intel 686 F6M170S4 2995MHz FPU 
+Processor2: 656046 Intel 686 F6M170S4 2995MHz FPU 
+Processor3: 656046 Intel 686 F6M170S4 2995MHz FPU 

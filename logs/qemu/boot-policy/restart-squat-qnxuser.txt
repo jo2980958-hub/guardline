@@ -1,0 +1,16 @@
+== Fri Dec 11 09:43:18 AM UTC 2026 restart-window squat: qnxuser (uid 1000) loops resmgr_attach(/dev/estop) for 8 s; root kills estopd at ~1 s, SLM restarts it
+estopd before:   471071       1051  471069 471070 503840 503841
+state     STOPPED power-up
+killed estopd at 09:43:19.%N
+/dev/estop absent for a moment: yes (polls 100)
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser),36(screen),521(sensor)
+squat: try 1: Permission denied
+squat: uid 1000, 3983 attempts on /dev/estop in 8.0 s, 0 succeeded
+squat exit 0
+estopd after:  1159199       1051  471069 471070 503840 503841
+ 1159199 estopd_run_t     usr/bin/estopd                                                                   
+crw-rw----  1 1050 1050 0,   1 2026-12-11 09:43 /dev/estop
+state     STOPPED power-up
+since     8.3 s
+first-out power-up
+0

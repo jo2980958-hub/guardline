@@ -1,0 +1,2 @@
+estopd: privileges: no policy: now non-root; every ability except priority denied and locked
+estopd: /dev/estop ready, gpio /dev/gpio/msg, heartbeat 200 ms, tick 10 ms

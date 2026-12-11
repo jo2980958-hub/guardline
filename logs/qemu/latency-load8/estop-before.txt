@@ -1,0 +1,26 @@
+state     STOPPED zone-occupied
+since     14.2 s
+first-out zone-occupied
+active    no-vision
+reset     blocked
+outputs   power off, stop-request on
+inputs    estop-a ok, estop-b ok, door closed, reset up, relays released
+vision    none
+permits   ok 2800, rejected 0
+stops     35
+      14.2 s ago  zone-occupied
+      20.9 s ago  zone-occupied
+      25.7 s ago  zone-occupied
+      29.2 s ago  zone-occupied
+      36.4 s ago  zone-occupied
+      54.0 s ago  zone-occupied
+      60.8 s ago  zone-occupied
+      65.7 s ago  zone-occupied
+      69.1 s ago  zone-occupied
+      76.3 s ago  zone-occupied
+      93.9 s ago  zone-occupied
+     100.7 s ago  zone-occupied
+     105.6 s ago  zone-occupied
+     109.0 s ago  zone-occupied
+     116.2 s ago  zone-occupied
+     200.9 s ago  vision-closed

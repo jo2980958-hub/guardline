@@ -1,0 +1,74 @@
+<!--
+  guardline on the -P 20 quick-start image with the security policy built
+  into the IFS and pushed before any service starts (tools/qemu/make_ifs_P20.sh);
+  started by tools/qemu/target/secpol-start.sh. Same components as
+  slm-guardline-qemu.xml, but this SLM runs in slm_t and starts every
+  component directly in its own type and uid; the policy, not `on -A`,
+  decides each one's abilities (target/secpol/guardline.secpol).
+   - gpiosim: root, gpiosim_t (it models the relay hardware; its /dev/gpio
+     pin nodes are root 0660; -g 1050 gives group 1050 the msg node, the one
+     estopd opens).
+   - every non-root component also gets <SLM:groups> (its own group only): without it a
+     child keeps SLM's supplementary group 0, and estopd could read /etc/shadow
+     (found by tests/qemu/ablation_root.sh, 11 Dec 2026).
+   - estopd: uid 1051 gid 1050, not root; estopd_t, then estopd_run_t after
+     start-up (priority only). The policy grants its abilities with nonroot.
+     /dev/estop is 1050:1050 mode 0660 (mount_point in the policy).
+   - zonewatch: uid 1050 gid 521 (sensor), zonewatch_t: vision ability,
+     priority 1-30.
+   - guardpanel: uid 1050 gid 36, guardpanel_t: reset ability.
+   - sensorwatch: root, sensorwatch_t, 25r: re-raises the file camera's
+     playback threads after a camera reopen (sensorwatch/sensorwatch.c).
+-->
+<SLM:system>
+  <SLM:component name="guardline-gpiosim">
+    <SLM:command>/usr/bin/gpiosim</SLM:command>
+    <SLM:args>-w 120 -P 72 -g 1050</SLM:args>
+    <SLM:type>gpiosim_t</SLM:type>
+    <SLM:priority>72f</SLM:priority>
+    <SLM:waitfor wait="pathname" polltime="100:10000">/dev/gpio/msg</SLM:waitfor>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="guardline-estopd">
+    <SLM:depend state="session">guardline-gpiosim</SLM:depend>
+    <SLM:command>/usr/bin/estopd</SLM:command>
+    <SLM:args>-v -t 150</SLM:args>
+    <SLM:user>1051:1050</SLM:user>
+    <SLM:groups>1050</SLM:groups>
+    <SLM:type>estopd_t</SLM:type>
+    <SLM:priority>55f</SLM:priority>
+    <SLM:waitfor wait="pathname" polltime="100:10000">/dev/estop</SLM:waitfor>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="guardline-zonewatch">
+    <SLM:depend state="stateless">guardline-estopd</SLM:depend>
+    <SLM:command>/usr/bin/zonewatch</SLM:command>
+    <SLM:args>--camera 2 --zone /usr/share/guardline/zones/courtyard-zone.json --model /usr/share/guardline/models/yolox_tiny.onnx --threads 2</SLM:args>
+    <SLM:user>1050:521</SLM:user>
+    <SLM:groups>521</SLM:groups>
+    <SLM:type>zonewatch_t</SLM:type>
+    <SLM:priority>20r</SLM:priority>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="guardline-panel">
+    <SLM:depend state="stateless">guardline-estopd</SLM:depend>
+    <SLM:command>/usr/bin/guardpanel</SLM:command>
+    <SLM:args>--station "Zone 1"</SLM:args>
+    <SLM:user>1050:36</SLM:user>
+    <SLM:groups>36</SLM:groups>
+    <SLM:type>guardpanel_t</SLM:type>
+    <SLM:priority>10r</SLM:priority>
+    <SLM:envvar>GL_FONT_DIR=/usr/share/guardline/fonts</SLM:envvar>
+    <SLM:repair backoff="2">restart</SLM:repair>
+  </SLM:component>
+  <SLM:component name="guardline-sensorwatch">
+    <SLM:command>/usr/bin/sensorwatch</SLM:command>
+    <SLM:args>-p 25 -t 20</SLM:args>
+    <SLM:type>sensorwatch_t</SLM:type>
+    <SLM:priority>25r</SLM:priority>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+</SLM:system>

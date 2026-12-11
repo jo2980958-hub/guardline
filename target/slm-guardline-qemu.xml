@@ -1,0 +1,63 @@
+<!--
+  guardline on the QNX 8.0 x86_64 quick-start image (QEMU), supervised by SLM.
+  Start (as root):  slm -n /dev/slm-guardline -V /usr/share/guardline/slm-guardline-qemu.xml &
+  A second SLM instance next to the system one; stop it by its pid, never with
+  `slay slm` (that also kills the system SLM).
+
+  The quick-start image loads no security policy, so the privilege split is
+  done by hand (run on QEMU, logs/qemu/privilege/):
+   - estopd starts as root, attaches /dev/estop, creates guardline/vision and
+     guardline/reset for the root domain only, drops every ability except
+     priority, and switches to uid/gid 1050 (-u). /dev/estop is then
+     1050:1050 rw-rw____.
+   - zonewatch and guardpanel run as uid 1050 through `on`, which grants each
+     one only its own ability (-A able=...,allow,nonroot). zonewatch's group
+     is 521 (sensor), which the camera device needs. `on` waits for its child,
+     so SLM sees the child die and restarts it.
+  On the -P 20 image (tools/qemu/make_ifs_P20.sh) zonewatch also gets
+  priority:1-30: its libcamapi client threads ask for a priority above the
+  cap, and without it camera_start_viewfinder fails. On the stock image it
+  changes nothing.
+  gpiosim stands in for rpi_gpio; camera unit 2 is the file_camera from
+  /usr/share/guardline/sensor-qemu.conf (start-qemu.sh restarts the sensor
+  service with it before starting this).
+-->
+<SLM:system>
+  <SLM:component name="guardline-gpiosim">
+    <SLM:command>/usr/bin/gpiosim</SLM:command>
+    <!-- QEMU only: the model of the relay monostable gets 120 ms instead of
+         the 50 ms part on the Pi 5 board, because a loaded host deschedules
+         the vCPU that runs estopd's 10 ms tick for 50 ms and more, and the
+         model then drops the relays and estopd latches relay-feedback.
+         120 ms + one tick still releases inside the 200 ms budget. It runs
+         at 72, above everything, since on the board it is hardware. -->
+    <SLM:args>-w 120 -P 72</SLM:args>
+    <SLM:priority>72f</SLM:priority>
+    <SLM:waitfor wait="pathname" polltime="100:10000">/dev/gpio/msg</SLM:waitfor>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="guardline-estopd">
+    <SLM:depend state="session">guardline-gpiosim</SLM:depend>
+    <SLM:command>/usr/bin/estopd</SLM:command>
+    <SLM:args>-v -u 1050:1050</SLM:args>
+    <SLM:priority>55f</SLM:priority>
+    <SLM:waitfor wait="pathname" polltime="100:10000">/dev/estop</SLM:waitfor>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="guardline-zonewatch">
+    <SLM:depend state="stateless">guardline-estopd</SLM:depend>
+    <SLM:command>/proc/boot/on</SLM:command>
+    <SLM:args>-A able=guardline/vision,allow,nonroot -A nonroot,allow,inherit,priority:1-30 -u 1050:521 -p 20r /usr/bin/zonewatch --camera 2 --zone /usr/share/guardline/zones/courtyard-zone.json --model /usr/share/guardline/models/yolox_tiny.onnx --threads 2</SLM:args>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="guardline-panel">
+    <SLM:depend state="stateless">guardline-estopd</SLM:depend>
+    <SLM:command>/proc/boot/on</SLM:command>
+    <SLM:args>-A able=guardline/reset,allow,nonroot -u 1050:36 -p 10r /usr/bin/guardpanel --station "Zone 1"</SLM:args>
+    <SLM:envvar>GL_FONT_DIR=/usr/share/guardline/fonts</SLM:envvar>
+    <SLM:repair backoff="2">restart</SLM:repair>
+  </SLM:component>
+</SLM:system>

@@ -1,0 +1,23 @@
+# Sun Nov 15 15:37:44 UTC 2026 slm -R 120/min, SIGKILL zonewatch 8 times, 1-3 s apart
+kill 1 pid 798754 at 15:37:44
+kill 2 pid 2326562 at 15:37:46
+kill 3 pid 2383906 at 15:37:50
+bash: line 1: kill: `pid': not a pid or valid job spec
+kill 4 pid pid at 15:37:51
+kill 5 pid 2494498 at 15:37:53
+bash: line 1: kill: `pid': not a pid or valid job spec
+kill 6 pid pid at 15:37:56
+kill 7 pid 2605090 at 15:37:57
+bash: line 1: kill: `pid': not a pid or valid job spec
+kill 8 pid pid at 15:37:59
+t+3 s: zonewatch  2715682
+state     STOPPED zone-occupied
+t+5 s: zonewatch  2715682
+state     STOPPED zone-occupied
+t+10 s: zonewatch  2715682
+state     STOPPED zone-occupied
+t+20 s: zonewatch  2715682
+state     STOPPED zone-occupied
+bash: line 1: echo: write error: Operation already in progress
+state     RUN power-permitted
+relays energised

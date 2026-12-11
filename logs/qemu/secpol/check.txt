@@ -1,0 +1,99 @@
+== Sun Nov 15 15:09:30 UTC 2026 policy in force
+ 1638422 slm_t            proc/boot/slm                                                                    
+ 1650725 gpiosim_t        usr/bin/gpiosim                                                                  
+ 1650726 estopd_run_t     usr/bin/estopd                                                                   
+ 1675298 zonewatch_t      usr/bin/zonewatch                                                                
+ 1675299 guardpanel_t     usr/bin/guardpanel                                                               
+crw-rw----  1 1050 1050 0,   1 2026-11-15 15:08 /dev/estop
+
+/dev/gpio:
+total 0
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 0
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 1
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 10
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 11
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 12
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 13
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 14
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 15
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 16
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 17
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 18
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 19
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 2
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 20
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 21
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 22
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 23
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 24
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 25
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 26
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 27
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 3
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 4
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 5
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 6
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 7
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 8
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 9
+crw-rw----  1 root root 0,   1 2026-11-15 15:08 msg
+crw-rw----  1 root root 0,   1 2026-11-15 15:09 plant
+== the stop output (gpiosim's /dev/gpio: relay coils, watchdog line, plant)
+-- zonewatch_t reads /dev/gpio/plant
+cat: /dev/gpio/plant: Operation not permitted
+rc=0
+-- zonewatch_t fakes e-stop channel A closed (/dev/gpio/5)
+sh: cannot create /dev/gpio/5: Operation not permitted
+rc=0
+-- guardpanel_t reads /dev/gpio/plant
+cat: /dev/gpio/plant: Operation not permitted
+rc=0
+== estopd's /dev/estop
+-- gpiosim_t reads /dev/estop (not a client)
+cat: /dev/estop: Operation not permitted
+rc=0
+-- gpiosim_t sends reset (not a client)
+sh: cannot create /dev/estop: Operation not permitted
+rc=0
+-- zonewatch_t uid 1050 reads /dev/estop (allowed)
+state     STOPPED power-up
+rc=0
+-- untyped uid 1000 reads /dev/estop (mode 0660 1050:1050)
+cat: /dev/estop: Operation not permitted
+rc=0
+-- untyped uid 1000 sends stop
+sh: cannot create /dev/estop: Operation not permitted
+rc=0
+== priority
+-- zonewatch_t uid 1050 asks for FIFO 63 (policy 1-30)
+setscheduler FIFO 63 refused: Operation not permitted
+start_ns 166280355406 end_ns 167280355466 pol=RR prio=10
+rc=0
+-- zonewatch_t uid 1050 asks for FIFO 30 (allowed)
+start_ns 167283740818 end_ns 168283740890 pol=FIFO prio=30
+rc=0
+-- guardpanel_t uid 1050 asks for FIFO 30 (no priority ability)
+setscheduler FIFO 30 refused: Operation not permitted
+start_ns 168288136429 end_ns 169288136502 pol=RR prio=10
+rc=0
+== estop state at the end
+state     STOPPED power-up
+since     55.2 s
+first-out power-up
+== 2026-11-15T15:09:43Z qnxuser (uid 1000) over ssh, policy in force, after lockdown
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser),36(screen),521(sensor)
+-- sudo -n id
+sudo: a password is required
+-- self-raise FIFO 63
+setscheduler FIFO 63 refused: Operation not permitted
+start_ns 177649438398 end_ns 178649438617 pol=RR prio=10
+-- on -p 63f
+on-- on -p 20f
+: Operation not permitted (echo)
+on: Operation not permitted (echo)
+-- on -p 19f
+ran 19f
+-- write /dev/estop
+bash: line 1: /dev/estop: Operation not permitted
+-- on -T estopd_t
+on: Operation not permitted (echo)

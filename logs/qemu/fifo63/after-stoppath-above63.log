@@ -1,0 +1,13 @@
+# 2026-11-14T18:36:05Z label=after-stoppath-above63 trials=12 spinners=4 seconds=2 host_load=24.36 21.06 15.28
+trial 1 uid=1000 stop_ms=NA relays=energised relays energised changed_ns 270434081138 off_reason none state RUN power-permitted since 4.8 s first-out none 
+trial 2 uid=1000 stop_ms=1209 relays=released relays released changed_ns 277204008489 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 
+trial 3 uid=1000 stop_ms=239 relays=released relays released changed_ns 280103019776 off_reason coil state STOPPED heartbeat-late since 2.1 s first-out heartbeat-late 
+trial 4 uid=1000 stop_ms=506 relays=released relays released changed_ns 285361024533 off_reason coil state STOPPED heartbeat-late since 3.7 s first-out heartbeat-late 
+trial 5 uid=1000 stop_ms=491 relays=released relays released changed_ns 297722844917 off_reason coil state STOPPED zone-occupied since 3.8 s first-out zone-occupied 
+trial 6 uid=1000 stop_ms=1243 relays=released relays released changed_ns 303534021703 off_reason coil state STOPPED heartbeat-late since 3.0 s first-out heartbeat-late 
+trial 7 uid=1000 stop_ms=194 relays=released relays released changed_ns 308560009971 off_reason coil state STOPPED heartbeat-late since 2.2 s first-out heartbeat-late 
+trial 8 uid=1000 stop_ms=885 relays=released relays released changed_ns 313763023219 off_reason coil state STOPPED heartbeat-late since 3.6 s first-out heartbeat-late 
+trial 9 uid=1000 stop_ms=1832 relays=released relays released changed_ns 320054026574 off_reason coil state STOPPED heartbeat-late since 2.5 s first-out heartbeat-late 
+trial 10 uid=1000 stop_ms=585 relays=released relays released changed_ns 327030051187 off_reason coil state STOPPED heartbeat-late since 3.3 s first-out heartbeat-late 
+trial 11 uid=1000 stop_ms=1218 relays=released relays released changed_ns 461251012886 off_reason coil state STOPPED heartbeat-late since 3.2 s first-out heartbeat-late 
+trial 12 uid=1000 stop_ms=345 relays=released relays released changed_ns 465468007784 off_reason coil state STOPPED heartbeat-late since 2.1 s first-out heartbeat-late 

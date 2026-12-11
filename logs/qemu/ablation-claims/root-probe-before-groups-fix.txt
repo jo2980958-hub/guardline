@@ -1,0 +1,18 @@
+# tests/qemu/ablation_root.sh, first run (11 Dec 2026), before <SLM:groups> was added to
+# target/slm-guardline-qemu-secpol.xml, copied from the terminal; lines containing "SLM" were filtered out
+# there, so the "write the SLM config" probe line is missing here. The shipped estopd (uid 1051) still held
+# SLM's supplementary group 0, so it could read /etc/shadow (root:root 0640).
+== shipped: estopd as 1051:1050
+estopd pid 20799526 uid 1051 euid 1051 gid 1050 groups 0
+read /etc/shadow                             ALLOWED
+write the vision binary /usr/bin/zonewatch   Permission denied
+write the guarded zone (courtyard-zone.json) Permission denied
+write its own binary /usr/bin/estopd         Permission denied
+create a file in /usr/bin                    Permission denied
+== as-root: estopd as 0:1050
+estopd pid 21004326 uid 0 euid 0 gid 1050 groups 0
+read /etc/shadow                             ALLOWED
+write the vision binary /usr/bin/zonewatch   Resource busy
+write the guarded zone (courtyard-zone.json) ALLOWED
+write its own binary /usr/bin/estopd         ALLOWED
+create a file in /usr/bin                    ALLOWED

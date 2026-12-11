@@ -1,0 +1,5 @@
+ 19:35:10 up 1 day,  8:15,  1 user,  load average: 6.71, 6.31, 5.93
+CPU:X86_64 Release:8.0.0  FreeMem:431MB/1023MB BootTime:Nov 15 19:31:33 UTC 2026
+ 19:35:10 up 1 day,  8:15,  1 user,  load average: 6.71, 6.31, 5.93
+{"seconds": 120.0, "approx_run_s": 74.2, "stops_from_run": {"zone-occupied": 15}}
+ 19:37:14 up 1 day,  8:17,  1 user,  load average: 3.63, 5.10, 5.52

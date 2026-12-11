@@ -1,0 +1,9 @@
+build*/
+models/*.onnx
+bench/runs/
+.cache/
+.deps/
+__pycache__/
+/legacy
+/target-vm
+trace.kev

@@ -1,0 +1,7 @@
+# 2026-12-11T16:22:41Z no-cap-stop-path-62:  1 procnto-smp-instr -mr -d 022 -u 066 -F 2000 
+trial 1 uid=1000 spinners:  4 prio=63 | state FAULT relay-feedback first-out relay-feedback relays released off_reason watchdog 
+trial 2 uid=1000 spinners:  4 prio=63 | state STOPPED heartbeat-late first-out heartbeat-late relays released off_reason coil 
+trial 3 uid=1000 spinners:  4 prio=63 | state STOPPED heartbeat-late first-out heartbeat-late relays released off_reason watchdog 
+trial 4 uid=1000 spinners:  4 prio=63 | state STOPPED heartbeat-late first-out heartbeat-late relays released off_reason coil 
+trial 5 uid=1000 spinners:  4 prio=63 | state FAULT relay-feedback first-out relay-feedback relays released off_reason watchdog 
+trial 6 uid=1000 spinners:  4 prio=63 | state FAULT relay-feedback first-out relay-feedback relays released off_reason watchdog 

@@ -1,0 +1,4 @@
+# 2026-11-15T15:47:08Z label=r6-burst19-after-kills trials=3 spinners=4 seconds=2 host_load=7.27 9.19 10.40
+trial 1 uid=1000 stop_after_last_ms=200 stop_after_first_ms=242 start_spread_ms=41 spinners: 4 prio=19  relays=released relays released changed_ns 272836052367 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 
+trial 2 uid=1000 stop_after_last_ms=200 stop_after_first_ms=235 start_spread_ms=35 spinners: 4 prio=19  relays=released relays released changed_ns 276646052545 off_reason coil state STOPPED heartbeat-late since 2.0 s first-out heartbeat-late 
+trial 3 uid=1000 stop_after_last_ms=199 stop_after_first_ms=280 start_spread_ms=81 spinners: 4 prio=19  relays=released relays released changed_ns 279605039504 off_reason coil state STOPPED heartbeat-late since 1.9 s first-out heartbeat-late 

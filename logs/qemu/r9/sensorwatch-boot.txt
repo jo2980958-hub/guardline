@@ -1,0 +1,33 @@
+CPU:X86_64 Release:8.0.0  FreeMem:1417MB/2047MB BootTime:Nov 15 19:12:51 UTC 2026
+lrwxrwxrwx  1 root root 36 2026-11-15 19:12 /proc/boot/secpol.bin -> /usr/share/guardline/secpol-qsti.bin
+   16386   1 slm                 3
+   16386   2 slm                 3
+   16386   3 slm                 3
+  417812   1 slm                 2
+  417812   2 slm                 2
+  430110   1 sh                  1
+  602133   1 sh                  1
+  634907   1 sh                  1
+  634915   1 sshd                1
+  901156   1 sshd-session        1
+  430110 sensorwatch_t    bin/sh                                                                           
+  602133 -                bin/sh                                                                           
+  634907 -                bin/sh                                                                           
+  872464 sensorwatch_t    proc/boot/sleep                                                                  
+state     STOPPED power-up
+vision    zonewatch pid 483361, last permit 87 ms ago, 0 in zone
+Schema error: Trying to register schema with name TreeEnsembleRegressor (domain: ai.onnx.ml version: 5) from file <apk-build>/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/traditionalml/defs.cc line 1013, but it is already registered from file <apk-build>/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/traditionalml/defs.cc line 1013
+
+Schema error: Trying to register schema with name TreeEnsembleClassifier (domain: ai.onnx.ml version: 5) from file <apk-build>/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/traditionalml/defs.cc line 912, but it is already registered from file <apk-build>/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/traditionalml/defs.cc line 912
+
+zonewatch: vision channel claimed, deadline 200 ms
+ 1 25r SensorService 2 20r SensorResMgr 3 25r viewfinder_writer 4 25r SensorResMgr 5 10r SensorResMgr 6 30r ScreenPoster 7 21r decodeStatus 8 26r mp4_reader0 9 26r eue0@EncodedVideoOut 10 29r IspPreview zonewatch back after ~1400 ms
+ 1 25r SIGWAITINFO SensorService 2 20r RECEIVE SensorResMgr 3 10r CONDVAR viewfinder_writer 4 25r RECEIVE SensorResMgr 5 10r RECEIVE SensorResMgr 6 30r CONDVAR ScreenPoster 7 21r CONDVAR decodeStatus 8 11r CONDVAR mp4_reader1 9 11r CONDVAR eue1@EncodedVideoOut 10 29r CONDVAR IspPreview 
++2 s:
+ 1 25r SIGWAITINFO SensorService 2 20r RECEIVE SensorResMgr 3 10r CONDVAR viewfinder_writer 4 25r RECEIVE SensorResMgr 5 10r RECEIVE SensorResMgr 6 30r CONDVAR ScreenPoster 7 21r CONDVAR decodeStatus 8 11r CONDVAR mp4_reader1 9 11r CONDVAR eue1@EncodedVideoOut 10 29r CONDVAR IspPreview 
+ 2289680 sensorwatch_t    bin/sh                                                                           
+ 2314270 sensorwatch_t    proc/boot/sleep                                                                  
+zonewatch back after ~2300 ms
+ 1 25r SensorService 2 20r SensorResMgr 3 25r viewfinder_writer 4 25r SensorResMgr 5 25r SensorResMgr 6 30r ScreenPoster 7 26r decodeStatus 8 11r mp4_reader2 9 11r eue2@EncodedVideoOut 10 29r IspPreview 
++1.5 s:
+ 1 25r SensorService 2 20r SensorResMgr 3 25r viewfinder_writer 4 25r SensorResMgr 5 25r SensorResMgr 6 25r ScreenPoster 7 25r decodeStatus 8 25r mp4_reader2 9 25r eue2@EncodedVideoOut 10 25r IspPreview 

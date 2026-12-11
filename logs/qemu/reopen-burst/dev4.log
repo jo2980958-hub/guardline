@@ -1,0 +1,4 @@
+# 2026-12-10T10:51:30Z label=dev4 trials=2 spinners=4 seconds=8 host_load=22.29 18.14 15.23
+trial 1 FAIL uid=1000 spinners: 4 prio=19  new_zonewatch 19157036 connected_after_polls 100 reset_at=2700ms stops_after_reset=3 raised_in_burst=0 raised=[] states=[100ms STOPPED zone-occupied / zone-occupied;2700ms RUN power-permitted / none;7600ms STOPPED heartbeat-late / heartbeat-late;8000ms RUN power-permitted / none;8300ms STOPPED heartbeat-late / heartbeat-late;8600ms RUN power-permitted / none;9300ms STOPPED heartbeat-late / heartbeat-late;]
+trial 2 PASS uid=1000 spinners: 4 prio=19  new_zonewatch 22790189 connected_after_polls 101 reset_at=5000ms stops_after_reset=0 raised_in_burst=0 raised=[] states=[100ms STOPPED heartbeat-late / heartbeat-late;5000ms RUN power-permitted / none;]
+summary 1/2 pass

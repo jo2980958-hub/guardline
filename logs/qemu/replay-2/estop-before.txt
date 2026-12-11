@@ -1,0 +1,15 @@
+state     STOPPED vision-closed
+since     170.5 s
+first-out vision-closed
+active    no-vision
+reset     blocked
+outputs   power off, stop-request on
+inputs    estop-a ok, estop-b ok, door closed, reset up, relays released
+vision    none
+permits   ok 894, rejected 0
+stops     5
+     170.5 s ago  vision-closed
+     177.2 s ago  zone-occupied
+     182.0 s ago  zone-occupied
+     185.3 s ago  zone-occupied
+     192.6 s ago  zone-occupied

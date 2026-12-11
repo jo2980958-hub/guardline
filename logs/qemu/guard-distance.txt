@@ -1,0 +1,13 @@
+# tools/guard_distance.py logs/qemu/latency-idle logs/qemu/latency-load8
+ISO 13855: S = K x T + C, K = 1600 mm/s, C = 1200 mm
+T = frame interval 100 ms + worst camera->coil + relay 0 ms + machine stop 0 ms
+logs/qemu/latency-idle: 15 zone stops, camera->coil median 93.6 ms, worst 154.3 ms; T = 254.3 ms; S = 1607 mm
+logs/qemu/latency-load8: 11 zone stops, camera->coil median 113.9 ms, worst 206.6 ms; T = 306.6 ms; S = 1691 mm
+Each extra ms of relay or machine stopping time adds 1.6 mm.
+
+# tools/guard_distance.py --relay-ms 20 --machine-stop-ms 200 logs/qemu/latency-idle logs/qemu/latency-load8
+ISO 13855: S = K x T + C, K = 1600 mm/s, C = 1200 mm
+T = frame interval 100 ms + worst camera->coil + relay 20 ms + machine stop 200 ms
+logs/qemu/latency-idle: 15 zone stops, camera->coil median 93.6 ms, worst 154.3 ms; T = 474.3 ms; S = 1959 mm
+logs/qemu/latency-load8: 11 zone stops, camera->coil median 113.9 ms, worst 206.6 ms; T = 526.6 ms; S = 2043 mm
+Each extra ms of relay or machine stopping time adds 1.6 mm.

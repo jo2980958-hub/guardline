@@ -1,0 +1,29 @@
+%C - stop-line driver for a machine-guarding safety stop (/dev/estop)
+
+%C [-d path] [-g gpio_msg_path] [-m pinspec] [-t hb_ms] [-a frame_age_ms]
+   [-c 0|1] [-r cat1_ms] [-k tick_ms] [-D] [-F] [-p prio] [-P pulse_prio]
+   [-i input_prio] [-S sentinel_prio] [-I irq] [-u user[:group]] [-o] [-v]
+
+Options:
+ -d   path to attach (default /dev/estop)
+ -g   GPIO server message node (default /dev/gpio/msg)
+ -m   pin map, BCM numbers: k1=17,k2=27,stopreq=22,wdog=23,estop_a=5,
+      estop_b=6,door=13,reset=26,fb=19
+ -t   heartbeat deadline for the vision channel, ms (default 200)
+ -a   oldest frame a permit may describe, ms (default 300)
+ -c   stop category for vision stops, 0 or 1 (default 0)
+ -r   category 1 ramp before power is cut, ms (default 500)
+ -k   watchdog tick, ms (default 10)
+ -D   no door interlock wired      -F   no relay feedback wired
+ -p   dispatch thread priority (55)  -P  timer pulse priority (65)
+ -i   input thread priority (66)  -S  stall-watchdog thread priority (70)
+ -I   attach the input thread to this interrupt vector itself (IST mode)
+ -u   switch to this user after start-up
+ -o   development only: let non-root processes hold guardline/vision and
+      guardline/reset without a security policy
+ -v   verbose
+
+Examples:
+ cat /dev/estop
+ echo reset > /dev/estop
+ echo stop > /dev/estop

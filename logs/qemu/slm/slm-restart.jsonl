@@ -1,0 +1,9 @@
+{"process": "zonewatch", "killed": [1855529], "restarted_ms": 1020.5, "vision_claimed_ms": 1627.7, "first_out": "power-up", "round": 0}
+{"process": "estopd", "killed": [1835047], "restarted_ms": 1023.7, "state_after_restart": "STOPPED power-up", "vision_claimed_ms": 1070.0, "first_out": "power-up", "round": 0}
+{"process": "guardpanel", "killed": [1855530], "restarted_ms": 2028.1, "round": 0}
+{"process": "zonewatch", "killed": [2420777], "restarted_ms": 2040.6, "vision_claimed_ms": 2708.2, "first_out": "power-up", "round": 1}
+{"process": "estopd", "killed": [2826275], "restarted_ms": 2008.2, "state_after_restart": "STOPPED power-up", "vision_claimed_ms": 2019.4, "first_out": "power-up", "round": 1}
+{"process": "guardpanel", "killed": [3629096], "restarted_ms": 4028.1, "round": 1}
+{"process": "zonewatch", "killed": [4411434], "restarted_ms": null, "vision_claimed_ms": null, "first_out": "power-up", "round": 2}
+{"process": "estopd", "killed": [4968485], "restarted_ms": 2014.8, "state_after_restart": "STOPPED power-up", "vision_claimed_ms": null, "first_out": "power-up", "round": 2}
+{"process": "guardpanel", "killed": [6574119], "restarted_ms": 4019.9, "round": 2}

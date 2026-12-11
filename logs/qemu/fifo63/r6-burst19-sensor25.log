@@ -1,0 +1,4 @@
+# 2026-11-15T15:40:33Z label=r6-burst19-sensor25 trials=3 spinners=4 seconds=2 host_load=16.45 13.43 11.77
+trial 1 uid=1000 stop_after_last_ms=725 stop_after_first_ms=728 start_spread_ms=2 spinners: 4 prio=19  relays=released relays released changed_ns 270798581648 off_reason coil state STOPPED zone-occupied since 1.5 s first-out zone-occupied 
+trial 2 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=27 spinners: 4 prio=19  relays=energised relays energised changed_ns 274367106602 off_reason coil state RUN power-permitted since 2.7 s first-out none 
+trial 3 uid=1000 stop_after_last_ms=NA stop_after_first_ms=NA start_spread_ms=167 spinners: 4 prio=19  relays=released relays released changed_ns 277558402087 off_reason coil state STOPPED zone-occupied since 2.5 s first-out zone-occupied 

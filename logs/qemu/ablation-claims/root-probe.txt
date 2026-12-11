@@ -1,0 +1,24 @@
+== shipped: estopd as 1051:1050
+ <SLM:command>/tmp/estopd-shipped</SLM:command>  <SLM:envvar>LD_PRELOAD=/tmp/probe_preload.so</SLM:envvar> 
+21819425 gpiosim_t usr/bin/gpiosim;21819428 estopd_run_t tmp/estopd-shipped;21835814 zonewatch_t usr/bin/zonewatch;21835816 guardpanel_t usr/bin/guardpanel;
+estopd pid 21819428 uid 1051 euid 1051 gid 1050 groups 1050
+read /etc/shadow                             Permission denied
+write the vision binary /usr/bin/zonewatch   Permission denied
+write the guarded zone (courtyard-zone.json) Permission denied
+write its own binary /usr/bin/estopd         Permission denied
+create a file in /usr/bin                    Permission denied
+write the SLM config                         Permission denied
+state     STOPPED power-up
+first-out power-up
+== as-root: estopd as 0:1050
+ <SLM:command>/tmp/estopd-shipped</SLM:command>  <SLM:envvar>LD_PRELOAD=/tmp/probe_preload.so</SLM:envvar> 
+22024227 gpiosim_t usr/bin/gpiosim;22024230 estopd_run_t tmp/estopd-shipped;22040615 zonewatch_t usr/bin/zonewatch;22040616 guardpanel_t usr/bin/guardpanel;
+estopd pid 22024230 uid 0 euid 0 gid 1050 groups 1050
+read /etc/shadow                             ALLOWED
+write the vision binary /usr/bin/zonewatch   Resource busy
+write the guarded zone (courtyard-zone.json) ALLOWED
+write its own binary /usr/bin/estopd         ALLOWED
+create a file in /usr/bin                    ALLOWED
+write the SLM config                         ALLOWED
+state     STOPPED power-up
+first-out power-up

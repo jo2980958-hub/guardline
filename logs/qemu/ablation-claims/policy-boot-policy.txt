@@ -1,0 +1,40 @@
+== 2026-12-11T16:19:26Z boot-policy
+ 1 procnto-smp-instr -mr -d 022 -u 066 -F 2000 -P 20 
+-r--r--r--  1 root root 5744 2026-12-11 09:41 /proc/boot/secpol.bin
+36904998 estopd_run_t usr/bin/estopd 
+36921383 zonewatch_t usr/bin/zonewatch 
+36921384 guardpanel_t usr/bin/guardpanel 
+crw-rw----  1 1050 1050 0,   1 2026-12-11 16:19 /dev/estop
+-- squat /dev/estop as user while estopd restarts
+1000
+squat: try 1: Permission denied
+squat: uid 1000, 2967 attempts on /dev/estop in 6.0 s, 0 succeeded
+exit 0
+37281824 estopd_run_t usr/bin/estopd 
+state     STOPPED power-up
+-- squat /dev/estop as root while estopd restarts
+0
+squat: try 1: Permission denied
+squat: uid 0, 2966 attempts on /dev/estop in 6.0 s, 0 succeeded
+exit 0
+37421088 estopd_run_t usr/bin/estopd 
+state     STOPPED power-up
+state     STOPPED estop-pressed
+-- reset as user
+bash: line 1: /dev/estop: Operation not permitted
+rc=1
+state     STOPPED estop-pressed
+relays released
+state     STOPPED estop-pressed
+-- reset as user
+unable to apply requested abilities: Operation not permitted
+bash: line 1: 37802015 kill                       on -A able=guardline/reset,allow,nonroot sh -c "echo reset > /dev/estop"
+rc=137
+state     STOPPED estop-pressed
+relays released
+state     STOPPED estop-pressed
+-- reset as root
+bash: line 1: echo: write error: Permission denied
+rc=1
+state     STOPPED estop-pressed
+relays released
